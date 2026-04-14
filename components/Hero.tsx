@@ -40,13 +40,6 @@ export default function Hero() {
     return () => clearTimeout(t);
   }, []);
 
-  const handleScroll = (href: string) => {
-    if (typeof document === "undefined") return;
-
-    const target = document.querySelector(href);
-    if (target) target.scrollIntoView({ behavior: "smooth" });
-  };
-
   const fade = (delay: string) =>
     `transition-all duration-700 ease-out ${delay} ${
       mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
