@@ -40,7 +40,7 @@ export default function Hero() {
     return () => clearTimeout(t);
   }, []);
 
-  const handleScroll = (href: string) => {
+  const _handleScroll = (href: string) => {
     const target = document.querySelector(href);
     if (target) target.scrollIntoView({ behavior: "smooth" });
   };
