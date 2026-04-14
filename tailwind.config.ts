@@ -17,7 +17,7 @@ const config: Config = {
         paper: "#F3E4C9",
         muted: "#E8D4AE",
         border: "#C8AB96",
-        subtle: "#7A5C4E",
+        subtle: "#6B4F3A",
         clay: "#A98B76",
         tan: "#BFA28C",
         sage: "#BABF94",

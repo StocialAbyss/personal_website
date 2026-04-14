@@ -9,12 +9,7 @@ export function useInView(threshold = 0.12) {
     const el = ref.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          observer.unobserve(el);
-        }
-      },
+      ([entry]) => setInView(entry.isIntersecting),
       { threshold }
     );
     observer.observe(el);

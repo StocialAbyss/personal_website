@@ -5,7 +5,6 @@ import { useState, useEffect } from "react";
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
   { label: "Photography", href: "#photography" },
   { label: "Contact", href: "#contact" },
 ];
@@ -34,9 +33,9 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-paper/90 backdrop-blur-md shadow-sm"
-          : "bg-paper"
-      } border-b border-border`}
+          ? "bg-paper/70 backdrop-blur-lg shadow-sm border-b border-border/40"
+          : "bg-transparent"
+      }`}
     >
       <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo */}
@@ -98,7 +97,7 @@ export default function Navbar() {
           menuOpen ? "max-h-64 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <ul className="px-6 pb-6 flex flex-col gap-4 border-t border-border pt-4 bg-paper">
+        <ul className="px-6 pb-6 flex flex-col gap-4 border-t border-border/40 pt-4 bg-paper/80 backdrop-blur-lg">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a

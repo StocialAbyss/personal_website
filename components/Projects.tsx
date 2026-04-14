@@ -1,56 +1,204 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { useInView } from "@/hooks/useInView";
 
-const techBadge = (tech: string) => (
-  <span
-    key={tech}
-    className="px-2.5 py-1 text-xs font-dm border border-border text-subtle bg-paper hover:border-clay hover:text-clay transition-colors duration-200"
-  >
+/* ─────────────────────────────────────────────
+   Project data — add new entries here to extend
+   ───────────────────────────────────────────── */
+const featuredProject = {
+  context:     "Internship",
+  org:         "ACRA",
+  period:      "Jul – Nov 2022",
+  title:       "ML Risk Profiling on Singapore Companies",
+  description: `Built an end-to-end risk intelligence pipeline during my industry attachment at the Accounting and Corporate Regulatory Authority (ACRA). Automated OCR extraction of financial statements using Tesseract, engineered risk features from company registration data, and deployed an interactive Dash Plotly dashboard within Dataiku DSS for analysts to explore model outputs.`,
+  tech: ["Python", "Dataiku DSS", "Dash Plotly", "Tesseract OCR", "Feature Engineering"],
+};
+
+type Highlight =
+  | { type: "metrics"; items: { label: string; value: string }[] }
+  | { type: "bullets"; items: string[] };
+
+type ContextKind = "internship" | "attachment" | "academic";
+
+interface Project {
+  context:     ContextKind;
+  org:         string;
+  period:      string;
+  title:       string;
+  description: string;
+  tech:        string[];
+  highlight?:  Highlight;
+}
+
+const projects: Project[] = [
+  {
+    context:     "attachment",
+    org:         "I-Magination Solutions",
+    period:      "Dec 2022 – Feb 2023",
+    title:       "Utilization Metrics Monitoring Dashboard",
+    description: `Full-stack .NET MVC dashboard for monitoring DWB software client metrics. Features interactive line graphs, storage utilization tracking, and ML-powered forecasting via Microsoft.ML ForecastBySSA to help clients plan capacity.`,
+    tech: ["C#", ".NET MVC", "SQL Server", "Apache ECharts", "ML.NET"],
+  },
+  {
+    context:     "academic",
+    org:         "SIT · INF1002",
+    period:      "Oct 2025",
+    title:       "Airlines Sentiment Analysis System",
+    description: `NLP pipeline that scrapes Skytrax airline reviews, scores sentiment using the AFINN lexicon, and detects peak sentiment windows with Kadane's algorithm. Served via a Flask web interface.`,
+    tech: ["Python", "Flask", "BeautifulSoup", "NLTK", "AFINN"],
+    highlight: {
+      type: "metrics",
+      items: [
+        { label: "Accuracy",  value: "80.4%" },
+        { label: "Precision", value: "77.7%" },
+        { label: "Recall",    value: "93.1%" },
+        { label: "F1-Score",  value: "84.7%" },
+      ],
+    },
+  },
+  {
+    context:     "academic",
+    org:         "SIT · INF1002",
+    period:      "Nov 2025",
+    title:       "Class Management System",
+    description: `Command-line CRUD application written in C for managing students, courses, and enrolments. Implements role-based access control, dynamic memory allocation, persistent file I/O, and cross-platform compatibility.`,
+    tech: ["C", "File I/O", "Dynamic Memory", "qsort"],
+    highlight: {
+      type: "bullets",
+      items: ["Role-based access control", "Dynamic memory management", "Persistent file I/O"],
+    },
+  },
+];
+
+/* ─────────────────────────────────────────────
+   Helpers
+   ───────────────────────────────────────────── */
+const contextStyle: Record<ContextKind, string> = {
+  internship: "border-clay/40 bg-clay/10 text-ink",
+  attachment: "border-clay/30 bg-clay/8  text-ink",
+  academic:   "border-border bg-muted   text-subtle",
+};
+
+const contextLabel: Record<ContextKind, string> = {
+  internship: "Internship",
+  attachment: "Attachment",
+  academic:   "Academic",
+};
+
+const TechBadge = ({ tech }: { tech: string }) => (
+  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-dm border border-border text-subtle bg-paper hover:border-clay hover:text-clay transition-colors duration-200">
+    <span className="w-1 h-1 rounded-full bg-clay/40 flex-shrink-0" />
     {tech}
   </span>
 );
 
-const MetricsBar = ({
-  label,
-  value,
-  pct,
-  animate,
-  delay,
-}: {
-  label: string;
-  value: string;
-  pct: number;
-  animate: boolean;
-  delay: number;
-}) => (
-  <div className="space-y-1.5">
-    <div className="flex justify-between items-center">
-      <span className="text-xs font-dm text-subtle">{label}</span>
-      <span className="text-xs font-dm font-medium text-ink">{value}</span>
+const ProjectHighlight = ({ highlight }: { highlight: Highlight }) => {
+  if (highlight.type === "metrics") {
+    return (
+      <div className="grid grid-cols-2 gap-x-6 gap-y-2 pt-3 border-t border-border">
+        {highlight.items.map((m) => (
+          <div key={m.label} className="flex justify-between items-center">
+            <span className="text-xs font-dm text-subtle">{m.label}</span>
+            <span className="text-xs font-dm font-semibold text-ink">{m.value}</span>
+          </div>
+        ))}
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-1.5 pt-3 border-t border-border">
+      {highlight.items.map((feat) => (
+        <div key={feat} className="flex items-center gap-2.5">
+          <div className="w-1 h-1 rounded-full bg-clay/50 flex-shrink-0" />
+          <span className="text-xs font-dm text-subtle">{feat}</span>
+        </div>
+      ))}
     </div>
-    <div className="w-full h-1.5 bg-border rounded-full overflow-hidden">
-      <div
-        className="h-full bg-clay rounded-full transition-all duration-1000 ease-out"
-        style={{
-          width: animate ? `${pct}%` : "0%",
-          transitionDelay: `${delay}ms`,
-        }}
-      />
-    </div>
-  </div>
-);
+  );
+};
 
+function ProjectCard({
+  project,
+  index,
+  delay = 0,
+}: {
+  project: Project;
+  index: number;
+  delay?: number;
+}) {
+  const [ref, inView] = useInView();
+  const num = String(index + 2).padStart(2, "0"); // featured is 01, grid starts at 02
+
+  return (
+    <div
+      ref={ref as React.RefObject<HTMLDivElement>}
+      className={`relative border border-border bg-paper hover:border-clay/40 hover:-translate-y-1.5 group flex flex-col overflow-hidden ${
+        inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+      }`}
+      style={{
+        transition: `opacity 0.7s ease ${delay}ms, transform 0.5s ease ${delay}ms, border-color 0.3s ease`,
+      }}
+    >
+      {/* Faded index number — decorative */}
+      <span
+        className="absolute top-4 right-5 font-playfair font-semibold text-ink/[0.04] select-none pointer-events-none leading-none"
+        style={{ fontSize: "5rem", fontFamily: "var(--font-playfair)" }}
+        aria-hidden
+      >
+        {num}
+      </span>
+
+      <div className="p-7 flex flex-col flex-1 space-y-5 relative z-10">
+        {/* Meta row */}
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={`text-xs font-dm tracking-wide px-2 py-0.5 border ${contextStyle[project.context]}`}
+          >
+            {contextLabel[project.context]}
+          </span>
+          <span className="text-xs font-dm text-subtle font-medium">{project.org}</span>
+          <span className="text-xs font-dm text-subtle">·</span>
+          <span className="text-xs font-dm text-subtle">{project.period}</span>
+        </div>
+
+        {/* Title + description */}
+        <div className="flex-1 space-y-3">
+          <h3
+            className="font-playfair text-lg font-semibold text-ink leading-snug group-hover:text-clay transition-colors duration-300"
+            style={{ fontFamily: "var(--font-playfair)" }}
+          >
+            {project.title}
+          </h3>
+          <p className="text-sm font-dm text-subtle leading-relaxed">
+            {project.description}
+          </p>
+        </div>
+
+        {project.highlight && <ProjectHighlight highlight={project.highlight} />}
+
+        {/* Tech badges */}
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {project.tech.map((t) => (
+            <TechBadge key={t} tech={t} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   Page section
+   ───────────────────────────────────────────── */
 export default function Projects() {
   const [headerRef, headerInView] = useInView();
   const [featuredRef, featuredInView] = useInView();
-  const [card2Ref, card2InView] = useInView();
-  const [card3Ref, card3InView] = useInView();
+  const [dividerRef, dividerInView] = useInView();
 
   return (
-    <section id="projects" className="py-24 md:py-32 border-b border-border">
+    <section id="projects" className="py-24 md:py-32">
       <div className="max-w-6xl mx-auto px-6">
+
         {/* Section Header */}
         <div
           ref={headerRef as React.RefObject<HTMLDivElement>}
@@ -69,137 +217,101 @@ export default function Projects() {
           </h2>
         </div>
 
-        <div className="space-y-6">
-          {/* Featured Card — Full Width */}
+        <div className="space-y-8">
+
+          {/* ── Featured Card ── */}
           <div
             ref={featuredRef as React.RefObject<HTMLDivElement>}
-            className={`border border-border bg-paper hover:border-clay/50 transition-all duration-500 group ${
+            className={`relative border border-border border-l-[3px] border-l-clay bg-paper overflow-hidden group ${
               featuredInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
-            style={{ transition: "opacity 0.7s ease, transform 0.7s ease, border-color 0.3s ease" }}
+            style={{ transition: "opacity 0.7s ease, transform 0.7s ease" }}
           >
-            <div className="grid md:grid-cols-[1fr_320px] divide-y md:divide-y-0 md:divide-x divide-border">
-              {/* Left Content */}
-              <div className="p-8 md:p-10 space-y-6">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="text-xs font-dm tracking-[0.15em] uppercase text-subtle border border-clay/40 bg-clay/10 text-clay px-2.5 py-1">
-                    Featured
-                  </span>
-                  <span className="text-xs font-dm text-subtle">
-                    Internship · ACRA · 2022
-                  </span>
-                </div>
+            {/* Large decorative number */}
+            <span
+              className="absolute top-6 right-8 font-playfair font-semibold text-ink/[0.04] select-none pointer-events-none leading-none"
+              style={{ fontSize: "8rem", fontFamily: "var(--font-playfair)" }}
+              aria-hidden
+            >
+              01
+            </span>
 
-                <div>
+            <div className="p-8 md:p-10 relative z-10">
+              {/* Meta */}
+              <div className="flex flex-wrap items-center gap-2 mb-6">
+                <span className={`text-xs font-dm tracking-wide px-2 py-0.5 border ${contextStyle["internship"]}`}>
+                  Internship
+                </span>
+                <span className="text-xs font-dm text-subtle font-medium">ACRA</span>
+                <span className="text-xs font-dm text-subtle">·</span>
+                <span className="text-xs font-dm text-subtle">{featuredProject.period}</span>
+              </div>
+
+              <div className="grid md:grid-cols-[1fr_280px] gap-8 md:gap-12 items-start">
+                {/* Left */}
+                <div className="space-y-4">
                   <h3
-                    className="font-playfair text-2xl md:text-3xl font-semibold text-ink mb-3 leading-tight group-hover:text-clay transition-colors duration-300"
+                    className="font-playfair text-2xl md:text-3xl font-semibold text-ink leading-tight group-hover:text-clay transition-colors duration-300"
                     style={{ fontFamily: "var(--font-playfair)" }}
                   >
-                    ML Risk Profiling on Singapore Companies
+                    {featuredProject.title}
                   </h3>
-                  <p className="text-sm font-dm text-subtle leading-relaxed max-w-lg">
-                    Developed machine learning models to flag financial risk
-                    indicators from company data registered with ACRA. Applied
-                    feature engineering and rigorous model validation techniques
-                    to minimise overfitting and improve real-world reliability.
+                  <p className="text-sm font-dm text-subtle leading-relaxed">
+                    {featuredProject.description}
                   </p>
+                  <div className="flex flex-wrap gap-1.5 pt-2">
+                    {featuredProject.tech.map((t) => (
+                      <TechBadge key={t} tech={t} />
+                    ))}
+                  </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
-                  {["Python", "Dataiku", "Feature Engineering", "Model Validation"].map(techBadge)}
-                </div>
-              </div>
-
-              {/* Right — Metrics Card */}
-              <div className="p-8 md:p-10 bg-muted space-y-6">
-                <div>
-                  <p className="text-xs font-dm tracking-[0.15em] uppercase text-subtle mb-1">
-                    Model Performance
+                {/* Right — context block */}
+                <div className="border border-border bg-muted p-6 space-y-4 self-start">
+                  <p className="text-xs font-dm tracking-[0.15em] uppercase text-subtle">
+                    Context
                   </p>
-                  <p className="text-xs font-dm text-subtle/70">
-                    Validation set results
-                  </p>
-                </div>
-                <div className="space-y-5">
-                  <MetricsBar label="Precision" value="0.87" pct={87} animate={featuredInView} delay={200} />
-                  <MetricsBar label="Recall" value="0.82" pct={82} animate={featuredInView} delay={400} />
-                  <MetricsBar label="F1-Score" value="0.84" pct={84} animate={featuredInView} delay={600} />
-                </div>
-                <div className="pt-2 border-t border-border">
-                  <p className="text-xs font-dm text-subtle/70 leading-relaxed">
-                    Evaluated across multiple classifiers with cross-validation
-                    to ensure generalisability.
-                  </p>
+                  <div className="space-y-3">
+                    {[
+                      { label: "Organisation", value: "ACRA" },
+                      { label: "Role",         value: "SIP Intern" },
+                      { label: "Duration",     value: "5 months" },
+                      { label: "Stack",        value: "Python · Dataiku" },
+                    ].map((row) => (
+                      <div key={row.label} className="flex flex-col gap-0.5">
+                        <span className="text-xs font-dm text-subtle uppercase tracking-wider">
+                          {row.label}
+                        </span>
+                        <span className="text-xs font-dm text-ink font-medium">{row.value}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Two-column cards row */}
-          <div className="grid md:grid-cols-2 gap-6">
-            {/* Card 2 */}
-            <div
-              ref={card2Ref as React.RefObject<HTMLDivElement>}
-              className={`border border-border bg-paper hover:border-clay/50 transition-all duration-500 p-8 space-y-5 group ${
-                card2InView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-              }`}
-              style={{ transition: "opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s, border-color 0.3s ease" }}
-            >
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="text-xs font-dm text-subtle border border-border px-2.5 py-1">
-                  Academic · SIT
-                </span>
-              </div>
-              <div>
-                <h3
-                  className="font-playfair text-xl font-semibold text-ink mb-3 leading-tight group-hover:text-clay transition-colors duration-300"
-                  style={{ fontFamily: "var(--font-playfair)" }}
-                >
-                  Airline Review Sentiment Analysis
-                </h3>
-                <p className="text-sm font-dm text-subtle leading-relaxed">
-                  Built a classification model for analysing sentiment trends in
-                  airline customer reviews. Evaluated model performance using
-                  precision, recall, and F1-score across multiple NLP
-                  approaches.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {["Python", "Pandas", "NLP"].map(techBadge)}
-              </div>
-            </div>
-
-            {/* Card 3 */}
-            <div
-              ref={card3Ref as React.RefObject<HTMLDivElement>}
-              className={`border border-border bg-paper hover:border-clay/50 transition-all duration-500 p-8 space-y-5 group ${
-                card3InView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-              }`}
-              style={{ transition: "opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s, border-color 0.3s ease" }}
-            >
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="text-xs font-dm text-subtle border border-border px-2.5 py-1">
-                  Attachment · I-Magination Solutions
-                </span>
-              </div>
-              <div>
-                <h3
-                  className="font-playfair text-xl font-semibold text-ink mb-3 leading-tight group-hover:text-clay transition-colors duration-300"
-                  style={{ fontFamily: "var(--font-playfair)" }}
-                >
-                  Company Database Tracker
-                </h3>
-                <p className="text-sm font-dm text-subtle leading-relaxed">
-                  Developed a full-stack .NET MVC application with a SQL backend
-                  providing complete CRUD functionality for internal company
-                  database management and reporting.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {["C#", ".NET MVC", "SQL"].map(techBadge)}
-              </div>
-            </div>
+          {/* ── Divider ── */}
+          <div
+            ref={dividerRef as React.RefObject<HTMLDivElement>}
+            className={`flex items-center gap-4 transition-all duration-700 ease-out ${
+              dividerInView ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <div className="flex-1 h-px bg-border" />
+            <span className="text-xs font-dm tracking-[0.18em] uppercase text-subtle">
+              More Projects
+            </span>
+            <div className="flex-1 h-px bg-border" />
           </div>
+
+          {/* ── Grid cards ── */}
+          <div className="grid md:grid-cols-3 gap-5">
+            {projects.map((project, i) => (
+              <ProjectCard key={project.title} project={project} index={i} delay={i * 60} />
+            ))}
+          </div>
+
         </div>
       </div>
     </section>

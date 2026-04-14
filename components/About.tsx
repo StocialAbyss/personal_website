@@ -53,7 +53,7 @@ export default function About() {
   const [bioRef, bioInView] = useInView(0.1);
 
   return (
-    <section id="about" className="py-24 md:py-32 border-b border-border bg-muted">
+    <section id="about" className="py-24 md:py-32">
       <div className="max-w-6xl mx-auto px-6">
 
         {/* Section Header */}
@@ -63,6 +63,9 @@ export default function About() {
             headerInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
+          <p className="text-xs font-dm tracking-[0.2em] uppercase text-subtle mb-4">
+            Background
+          </p>
           <h2
             className="font-playfair text-4xl md:text-5xl font-semibold text-ink"
             style={{ fontFamily: "var(--font-playfair)" }}
@@ -109,7 +112,7 @@ export default function About() {
               style={{ fontFamily: "var(--font-playfair)" }}
             >
               Hey! I&apos;m{" "}
-              <em className="italic text-clay">Daryl</em>
+              <em className="italic text-subtle">Daryl</em>
             </p>
 
             {/* Bio */}
@@ -125,7 +128,7 @@ export default function About() {
             {/* Divider */}
             <div className="flex items-center gap-4">
               <div className="flex-1 h-px bg-border" />
-              <span className="text-xs font-dm tracking-[0.2em] uppercase text-subtle/60">
+              <span className="text-xs font-dm tracking-[0.2em] uppercase text-subtle">
                 interests
               </span>
               <div className="flex-1 h-px bg-border" />
@@ -141,7 +144,7 @@ export default function About() {
                   }`}
                   style={{ transitionDelay: `${400 + i * 80}ms` }}
                 >
-                  <span className="text-clay/70 group-hover:text-clay transition-colors duration-300">
+                  <span className="text-subtle group-hover:text-clay transition-colors duration-300">
                     {item.icon}
                   </span>
                   {item.label}

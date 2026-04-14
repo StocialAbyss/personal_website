@@ -1,238 +1,156 @@
 "use client";
 
-import Image from "next/image";
-import { useState, useEffect, useRef } from "react";
+import { useRef, useEffect, useState } from "react";
 import { useInView } from "@/hooks/useInView";
 
-const AUTOPLAY_MS = 5000;
-
 const photos = [
-  { src: "/photography/DSCN2043.jpg",                  label: "Singapore",    category: "Street"       },
-  { src: "/photography/DSCN2222.jpg",                  label: "Moments",      category: "Street"       },
-  { src: "/photography/DSCN4158.jpg",                  label: "Captured",     category: "Travel"       },
-  { src: "/photography/photo_2026-04-13_18-23-31.jpg", label: "Light",        category: "Portrait"     },
-  { src: "/photography/photo_2026-04-13_18-23-36.jpg", label: "Golden Hour",  category: "Landscape"    },
-  { src: "/photography/photo_2026-04-13_18-23-39.jpg", label: "Wandering",    category: "Travel"       },
-  { src: "/photography/photo_2026-04-13_18-23-45.jpg", label: "Urban",        category: "Architecture" },
-  { src: "/photography/photo_2026-04-13_18-23-47.jpg", label: "Everyday",     category: "Street"       },
-  { src: "/photography/photo_2026-04-13_18-23-50.jpg", label: "Stories",      category: "Portrait"     },
+  { src: "/photography/DSCN2043.jpg",                  label: "Singapore",   category: "Street"       },
+  { src: "/photography/DSCN2222.jpg",                  label: "Moments",     category: "Street"       },
+  { src: "/photography/DSCN4158.jpg",                  label: "Captured",    category: "Travel"       },
+  { src: "/photography/photo_2026-04-13_18-23-31.jpg", label: "Light",       category: "Portrait"     },
+  { src: "/photography/photo_2026-04-13_18-23-36.jpg", label: "Golden Hour", category: "Landscape"    },
+  { src: "/photography/photo_2026-04-13_18-23-39.jpg", label: "Wandering",   category: "Travel"       },
+  { src: "/photography/photo_2026-04-13_18-23-45.jpg", label: "Urban",       category: "Architecture" },
+  { src: "/photography/photo_2026-04-13_18-23-47.jpg", label: "Everyday",    category: "Street"       },
+  { src: "/photography/photo_2026-04-13_18-23-50.jpg", label: "Stories",     category: "Portrait"     },
 ];
 
+// Duplicate for seamless infinite loop
+const loopedPhotos = [...photos, ...photos];
+
+const STRIP_HEIGHT = 520;
+const SCROLL_SPEED = 0.6; // px per frame
+
 export default function Photography() {
-  const [current, setCurrent]     = useState(0);
-  const [paused, setPaused]       = useState(false);
-  const [lightbox, setLightbox]   = useState<number | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const stripRef    = useRef<HTMLDivElement>(null);
+  const rafRef      = useRef<number>(0);
+  const pausedRef   = useRef(false);
+  const draggingRef = useRef(false);
+  const startX      = useRef(0);
+  const startScroll = useRef(0);
+
   const [headerRef, headerInView] = useInView();
-  const [frameRef, frameInView]   = useInView(0.15);
-  const touchStartX               = useRef(0);
+  const [stripSeen, stripInView]  = useInView(0.05);
 
-  // Auto-advance — reset interval whenever slide or pause state changes
+  /* ── Infinite auto-scroll via RAF ── */
   useEffect(() => {
-    if (paused) return;
-    const t = setInterval(
-      () => setCurrent((c) => (c + 1) % photos.length),
-      AUTOPLAY_MS
-    );
-    return () => clearInterval(t);
-  }, [paused, current]);
+    const strip = stripRef.current;
+    if (!strip) return;
 
-  // Keyboard nav for lightbox
-  useEffect(() => {
-    if (lightbox === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") setLightbox((l) => ((l ?? 0) + 1) % photos.length);
-      if (e.key === "ArrowLeft")  setLightbox((l) => ((l ?? 0) - 1 + photos.length) % photos.length);
-      if (e.key === "Escape")     setLightbox(null);
+    const tick = () => {
+      if (!pausedRef.current && !draggingRef.current) {
+        strip.scrollLeft += SCROLL_SPEED;
+        if (strip.scrollLeft >= strip.scrollWidth / 2) {
+          strip.scrollLeft = 0;
+        }
+      }
+      rafRef.current = requestAnimationFrame(tick);
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [lightbox]);
 
-  const goTo = (i: number) => setCurrent((i + photos.length) % photos.length);
+    rafRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, []);
+
+  /* ── Drag-to-scroll ── */
+  const onMouseDown = (e: React.MouseEvent) => {
+    if (!stripRef.current) return;
+    draggingRef.current = true;
+    setIsDragging(true);
+    startX.current      = e.pageX;
+    startScroll.current = stripRef.current.scrollLeft;
+  };
+
+  const onMouseMove = (e: React.MouseEvent) => {
+    if (!draggingRef.current || !stripRef.current) return;
+    const delta = e.pageX - startX.current;
+    stripRef.current.scrollLeft = startScroll.current - delta * 1.2;
+  };
+
+  const onMouseUp = () => {
+    draggingRef.current = false;
+    setIsDragging(false);
+  };
 
   return (
-    <>
-      <section id="photography" className="py-24 md:py-32 border-b border-border bg-muted">
+    <section id="photography" className="py-24 md:py-32 overflow-hidden">
 
-        {/* ── Header ── */}
-        <div
-          ref={headerRef as React.RefObject<HTMLDivElement>}
-          className={`max-w-6xl mx-auto px-6 mb-10 transition-all duration-700 ease-out ${
-            headerInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
-          <p className="text-xs font-dm tracking-[0.2em] uppercase text-subtle mb-3">
-            Visual Work
-          </p>
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-            <h2
-              className="font-playfair text-4xl md:text-5xl font-semibold text-ink"
-              style={{ fontFamily: "var(--font-playfair)" }}
-            >
-              Photography
-            </h2>
-            <p className="text-sm font-dm text-subtle max-w-sm sm:text-right">
-              Street scenes, portraits, and everyday moments.
-            </p>
-          </div>
-        </div>
-
-        {/* ── Crossfade frame ── */}
-        <div
-          ref={frameRef as React.RefObject<HTMLDivElement>}
-          className={`transition-all duration-700 ease-out ${
-            frameInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
-          <div
-            className="relative h-[70vh] max-h-[680px] min-h-[420px] cursor-pointer overflow-hidden"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-            onClick={() => setLightbox(current)}
-            onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; }}
-            onTouchEnd={(e) => {
-              const diff = touchStartX.current - e.changedTouches[0].clientX;
-              if (Math.abs(diff) > 40) diff > 0 ? goTo(current + 1) : goTo(current - 1);
-            }}
+      {/* ── Header ── */}
+      <div
+        ref={headerRef as React.RefObject<HTMLDivElement>}
+        className={`max-w-6xl mx-auto px-6 mb-10 transition-all duration-700 ease-out ${
+          headerInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        }`}
+      >
+        <p className="text-xs font-dm tracking-[0.2em] uppercase text-subtle mb-3">
+          Visual Work
+        </p>
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          <h2
+            className="font-playfair text-4xl md:text-5xl font-semibold text-ink"
+            style={{ fontFamily: "var(--font-playfair)" }}
           >
-            {/* Stacked images — crossfade via opacity */}
-            {photos.map((photo, i) => (
-              <div
-                key={photo.src}
-                className={`absolute inset-0 transition-opacity duration-[1200ms] ease-in-out ${
-                  i === current ? "opacity-100" : "opacity-0"
-                }`}
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.label}
-                  fill
-                  className="object-cover"
-                  sizes="100vw"
-                  priority={i === 0}
-                />
-              </div>
-            ))}
+            Photography
+          </h2>
+          <p className="text-xs font-dm text-subtle tracking-wide hidden sm:block">
+            hover to pause · drag to browse
+          </p>
+        </div>
+      </div>
 
-            {/* Gradient — darker at bottom for caption legibility */}
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent pointer-events-none" />
-
-            {/* Caption — re-mounts on slide change to trigger fade-in animation */}
+      {/* ── Film strip ── */}
+      <div
+        ref={stripSeen as React.RefObject<HTMLDivElement>}
+        className={`transition-all duration-700 ease-out`}
+        style={{
+          opacity: stripInView ? 1 : 0,
+          transform: stripInView ? "translateY(0)" : "translateY(2rem)",
+          maskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
+        }}
+      >
+        <div
+          ref={stripRef}
+          className={`flex gap-3 overflow-x-auto select-none [&::-webkit-scrollbar]:hidden ${
+            isDragging ? "cursor-grabbing" : "cursor-grab"
+          }`}
+          style={{
+            paddingLeft:  "max(24px, calc((100vw - 72rem) / 2 + 24px))",
+            paddingRight: "max(24px, calc((100vw - 72rem) / 2 + 24px))",
+            scrollbarWidth: "none",
+          }}
+          onMouseEnter={() => { pausedRef.current = true; }}
+          onMouseLeave={() => { pausedRef.current = false; onMouseUp(); }}
+          onMouseDown={onMouseDown}
+          onMouseMove={onMouseMove}
+          onMouseUp={onMouseUp}
+        >
+          {loopedPhotos.map((photo, i) => (
             <div
-              key={current}
-              className="absolute bottom-0 left-0 p-8 md:p-12"
-              style={{ animation: "captionFade 0.6s ease forwards" }}
+              key={i}
+              className="flex-shrink-0 overflow-hidden"
+              style={{ height: `${STRIP_HEIGHT}px` }}
             >
-              <p className="text-xs font-dm tracking-[0.22em] uppercase text-paper/55 mb-2">
-                {photos[current].category}
-              </p>
-              <p
-                className="font-playfair text-2xl md:text-3xl text-paper font-medium"
-                style={{ fontFamily: "var(--font-playfair)" }}
-              >
-                {photos[current].label}
-              </p>
-            </div>
-
-            {/* Dot indicators — bottom right */}
-            <div
-              className="absolute bottom-8 right-8 md:bottom-12 md:right-12 flex items-center gap-2"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {photos.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => goTo(i)}
-                  aria-label={`Photo ${i + 1}`}
-                  className={`rounded-full transition-all duration-400 ${
-                    i === current
-                      ? "w-5 h-1.5 bg-paper"
-                      : "w-1.5 h-1.5 bg-paper/35 hover:bg-paper/60"
-                  }`}
-                />
-              ))}
-            </div>
-
-            {/* Progress bar — CSS animation restarts via key */}
-            <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-paper/15 pointer-events-none">
-              <div
-                key={`${current}-${paused}`}
-                className="h-full bg-clay/80"
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={photo.src}
+                alt={photo.label}
+                draggable={false}
                 style={{
-                  animation: paused ? "none" : `photoProgress ${AUTOPLAY_MS}ms linear forwards`,
-                  width: paused ? `${(current / photos.length) * 100}%` : undefined,
+                  height: "100%",
+                  width: "auto",
+                  display: "block",
+                  pointerEvents: "none",
+                  userSelect: "none",
                 }}
               />
             </div>
-          </div>
+          ))}
         </div>
 
-      </section>
+      </div>
 
-      {/* ── Lightbox ── */}
-      {lightbox !== null && (
-        <div
-          className="fixed inset-0 z-[100] bg-ink/96 flex items-center justify-center"
-          onClick={() => setLightbox(null)}
-        >
-          {/* Close */}
-          <button
-            className="absolute top-5 right-5 w-9 h-9 border border-paper/25 text-paper/70 hover:text-paper hover:border-paper/60 transition-colors flex items-center justify-center"
-            onClick={() => setLightbox(null)}
-          >
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-
-          {/* Image */}
-          <div
-            className="relative w-full max-w-5xl mx-6 flex flex-col gap-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="relative w-full h-[80vh]">
-              <Image
-                src={photos[lightbox].src}
-                alt={photos[lightbox].label}
-                fill
-                className="object-contain"
-                sizes="90vw"
-              />
-            </div>
-            <div className="flex items-end justify-between">
-              <div>
-                <p className="text-xs font-dm tracking-[0.2em] uppercase text-paper/40 mb-1">
-                  {photos[lightbox].category}
-                </p>
-                <p className="font-playfair text-lg text-paper" style={{ fontFamily: "var(--font-playfair)" }}>
-                  {photos[lightbox].label}
-                </p>
-              </div>
-              <p className="text-xs font-dm text-paper/30">
-                {lightbox + 1} / {photos.length} · esc to close
-              </p>
-            </div>
-          </div>
-
-          {/* Lightbox arrows */}
-          <button
-            className="absolute left-5 top-1/2 -translate-y-1/2 w-9 h-9 border border-paper/20 text-paper/60 hover:text-paper hover:border-paper/50 transition-colors flex items-center justify-center"
-            onClick={(e) => { e.stopPropagation(); setLightbox((l) => ((l ?? 0) - 1 + photos.length) % photos.length); }}
-          >
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <button
-            className="absolute right-5 top-1/2 -translate-y-1/2 w-9 h-9 border border-paper/20 text-paper/60 hover:text-paper hover:border-paper/50 transition-colors flex items-center justify-center"
-            onClick={(e) => { e.stopPropagation(); setLightbox((l) => ((l ?? 0) + 1) % photos.length); }}
-          >
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-        </div>
-      )}
-    </>
+    </section>
   );
 }
