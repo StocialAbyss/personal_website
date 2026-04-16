@@ -149,7 +149,7 @@ function ProjectCard({
         {num}
       </span>
 
-      <div className="p-7 flex flex-col flex-1 space-y-5 relative z-10">
+      <div className="p-5 md:p-7 flex flex-col flex-1 space-y-5 relative z-10">
         {/* Meta row */}
         <div className="flex flex-wrap items-center gap-2">
           <span
@@ -237,7 +237,7 @@ export default function Projects() {
               01
             </span>
 
-            <div className="p-8 md:p-10 relative z-10">
+            <div className="p-5 sm:p-8 md:p-10 relative z-10">
               {/* Meta */}
               <div className="flex flex-wrap items-center gap-2 mb-6">
                 <span className={`text-xs font-dm tracking-wide px-2 py-0.5 border ${contextStyle["internship"]}`}>

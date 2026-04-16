@@ -18,7 +18,6 @@ const photos = [
 // Duplicate for seamless infinite loop
 const loopedPhotos = [...photos, ...photos];
 
-const STRIP_HEIGHT = 520;
 const SCROLL_SPEED = 0.6; // px per frame
 
 export default function Photography() {
@@ -73,6 +72,26 @@ export default function Photography() {
     setIsDragging(false);
   };
 
+  /* ── Touch drag support ── */
+  const onTouchStart = (e: React.TouchEvent) => {
+    if (!stripRef.current) return;
+    draggingRef.current = true;
+    pausedRef.current = true;
+    startX.current = e.touches[0].pageX;
+    startScroll.current = stripRef.current.scrollLeft;
+  };
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    if (!draggingRef.current || !stripRef.current) return;
+    const delta = e.touches[0].pageX - startX.current;
+    stripRef.current.scrollLeft = startScroll.current - delta * 1.2;
+  };
+
+  const onTouchEnd = () => {
+    draggingRef.current = false;
+    pausedRef.current = false;
+  };
+
   return (
     <section id="photography" className="py-24 md:py-32 overflow-hidden">
 
@@ -125,12 +144,14 @@ export default function Photography() {
           onMouseDown={onMouseDown}
           onMouseMove={onMouseMove}
           onMouseUp={onMouseUp}
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
         >
           {loopedPhotos.map((photo, i) => (
             <div
               key={i}
-              className="flex-shrink-0 overflow-hidden"
-              style={{ height: `${STRIP_HEIGHT}px` }}
+              className="flex-shrink-0 overflow-hidden h-[300px] md:h-[520px]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
