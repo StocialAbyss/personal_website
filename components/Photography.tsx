@@ -1,177 +1,40 @@
-"use client";
-
-import { useRef, useEffect, useState } from "react";
-import { useInView } from "@/hooks/useInView";
+import Image from "next/image";
 
 const photos = [
-  { src: "/photography/DSCN2043.jpg",                  label: "Singapore",   category: "Street"       },
-  { src: "/photography/DSCN2222.jpg",                  label: "Moments",     category: "Street"       },
-  { src: "/photography/DSCN4158.jpg",                  label: "Captured",    category: "Travel"       },
-  { src: "/photography/photo_2026-04-13_18-23-31.jpg", label: "Light",       category: "Portrait"     },
-  { src: "/photography/photo_2026-04-13_18-23-36.jpg", label: "Golden Hour", category: "Landscape"    },
-  { src: "/photography/photo_2026-04-13_18-23-39.jpg", label: "Wandering",   category: "Travel"       },
-  { src: "/photography/photo_2026-04-13_18-23-45.jpg", label: "Urban",       category: "Architecture" },
-  { src: "/photography/photo_2026-04-13_18-23-47.jpg", label: "Everyday",    category: "Street"       },
-  { src: "/photography/photo_2026-04-13_18-23-50.jpg", label: "Stories",     category: "Portrait"     },
+  { src: "/photography/DSCN2043.jpg", alt: "Flower photography by Daryl Lai", span: "md:col-span-2 md:row-span-2" },
+  { src: "/photography/photo_2026-04-13_18-23-31.jpg", alt: "Fireworks photography by Daryl Lai", span: "" },
+  { src: "/photography/DSCN4158.jpg", alt: "Travel photography by Daryl Lai", span: "" },
+  { src: "/photography/photo_2026-04-13_18-23-45.jpg", alt: "Architecture photography by Daryl Lai", span: "md:col-span-2" },
 ];
 
-// Duplicate for seamless infinite loop
-const loopedPhotos = [...photos, ...photos];
-
-const SCROLL_SPEED = 0.6; // px per frame
-
 export default function Photography() {
-  const [isDragging, setIsDragging] = useState(false);
-
-  const stripRef    = useRef<HTMLDivElement>(null);
-  const rafRef      = useRef<number>(0);
-  const pausedRef   = useRef(false);
-  const draggingRef = useRef(false);
-  const startX      = useRef(0);
-  const startScroll = useRef(0);
-
-  const [headerRef, headerInView] = useInView();
-  const [stripSeen, stripInView]  = useInView(0.05);
-
-  /* ── Infinite auto-scroll via RAF ── */
-  useEffect(() => {
-    const strip = stripRef.current;
-    if (!strip) return;
-
-    const tick = () => {
-      if (!pausedRef.current && !draggingRef.current) {
-        strip.scrollLeft += SCROLL_SPEED;
-        if (strip.scrollLeft >= strip.scrollWidth / 2) {
-          strip.scrollLeft = 0;
-        }
-      }
-      rafRef.current = requestAnimationFrame(tick);
-    };
-
-    rafRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, []);
-
-  /* ── Drag-to-scroll ── */
-  const onMouseDown = (e: React.MouseEvent) => {
-    if (!stripRef.current) return;
-    draggingRef.current = true;
-    setIsDragging(true);
-    startX.current      = e.pageX;
-    startScroll.current = stripRef.current.scrollLeft;
-  };
-
-  const onMouseMove = (e: React.MouseEvent) => {
-    if (!draggingRef.current || !stripRef.current) return;
-    const delta = e.pageX - startX.current;
-    stripRef.current.scrollLeft = startScroll.current - delta * 1.2;
-  };
-
-  const onMouseUp = () => {
-    draggingRef.current = false;
-    setIsDragging(false);
-  };
-
-  /* ── Touch drag support ── */
-  const onTouchStart = (e: React.TouchEvent) => {
-    if (!stripRef.current) return;
-    draggingRef.current = true;
-    pausedRef.current = true;
-    startX.current = e.touches[0].pageX;
-    startScroll.current = stripRef.current.scrollLeft;
-  };
-
-  const onTouchMove = (e: React.TouchEvent) => {
-    if (!draggingRef.current || !stripRef.current) return;
-    const delta = e.touches[0].pageX - startX.current;
-    stripRef.current.scrollLeft = startScroll.current - delta * 1.2;
-  };
-
-  const onTouchEnd = () => {
-    draggingRef.current = false;
-    pausedRef.current = false;
-  };
-
   return (
-    <section id="photography" className="py-24 md:py-32 overflow-hidden">
-
-      {/* ── Header ── */}
-      <div
-        ref={headerRef as React.RefObject<HTMLDivElement>}
-        className={`max-w-6xl mx-auto px-6 mb-10 transition-all duration-700 ease-out ${
-          headerInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        }`}
-      >
-        <p className="text-xs font-dm tracking-[0.2em] uppercase text-subtle mb-3">
-          Visual Work
-        </p>
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-          <h2
-            className="font-playfair text-4xl md:text-5xl font-semibold text-ink"
-            style={{ fontFamily: "var(--font-playfair)" }}
-          >
-            Photography
-          </h2>
-          <p className="text-xs font-dm text-subtle tracking-wide hidden sm:block">
-            hover to pause · drag to browse
-          </p>
+    <section id="photography" className="section bg-[#3157ff] text-white">
+      <div className="shell">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+          <div>
+            <p className="eyebrow text-[#d9ff62] mb-5">Away from the keyboard</p>
+            <h2 className="section-title">Through my lens.</h2>
+          </div>
+          <p className="max-w-sm text-white/70 leading-relaxed">Photography keeps me observant — noticing patterns, light, and the small details that make a story feel human.</p>
         </div>
-      </div>
 
-      {/* ── Film strip ── */}
-      <div
-        ref={stripSeen as React.RefObject<HTMLDivElement>}
-        className={`transition-all duration-700 ease-out`}
-        style={{
-          opacity: stripInView ? 1 : 0,
-          transform: stripInView ? "translateY(0)" : "translateY(2rem)",
-          maskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
-        }}
-      >
-        <div
-          ref={stripRef}
-          className={`flex gap-3 overflow-x-auto select-none [&::-webkit-scrollbar]:hidden ${
-            isDragging ? "cursor-grabbing" : "cursor-grab"
-          }`}
-          style={{
-            paddingLeft:  "max(24px, calc((100vw - 72rem) / 2 + 24px))",
-            paddingRight: "max(24px, calc((100vw - 72rem) / 2 + 24px))",
-            scrollbarWidth: "none",
-          }}
-          onMouseEnter={() => { pausedRef.current = true; }}
-          onMouseLeave={() => { pausedRef.current = false; onMouseUp(); }}
-          onMouseDown={onMouseDown}
-          onMouseMove={onMouseMove}
-          onMouseUp={onMouseUp}
-          onTouchStart={onTouchStart}
-          onTouchMove={onTouchMove}
-          onTouchEnd={onTouchEnd}
-        >
-          {loopedPhotos.map((photo, i) => (
-            <div
-              key={i}
-              className="flex-shrink-0 overflow-hidden h-[300px] md:h-[520px]"
+        <div className="grid grid-cols-1 md:grid-cols-4 auto-rows-[240px] md:auto-rows-[220px] gap-4">
+          {photos.map((photo) => (
+            <a
+              key={photo.src}
+              href="https://www.instagram.com/dryl.jpeg/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="View Daryl Lai's photography on Instagram"
+              className={`relative rounded-[24px] overflow-hidden border-2 border-black bg-black ${photo.span}`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={photo.src}
-                alt={photo.label}
-                draggable={false}
-                style={{
-                  height: "100%",
-                  width: "auto",
-                  display: "block",
-                  pointerEvents: "none",
-                  userSelect: "none",
-                }}
-              />
-            </div>
+              <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+            </a>
           ))}
         </div>
-
+        <a href="https://www.instagram.com/dryl.jpeg/" target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 font-bold border-b border-white/50 pb-1 hover:text-[#d9ff62] transition-colors">More on Instagram <span className="arrow">↗</span></a>
       </div>
-
     </section>
   );
 }

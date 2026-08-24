@@ -1,116 +1,48 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
-const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Photography", href: "#photography" },
-  { label: "Contact", href: "#contact" },
+const links = [
+  ["Work", "#projects"],
+  ["Experience", "#experience"],
+  ["Photography", "#photography"],
+  ["Contact", "#contact"],
 ];
 
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    e.preventDefault();
-    setMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) target.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-paper/70 backdrop-blur-lg shadow-sm border-b border-border/40"
-          : "bg-transparent"
-      }`}
-    >
-      <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-          className="font-playfair text-xl font-semibold text-ink tracking-tight hover:text-clay transition-colors duration-300"
-          style={{ fontFamily: "var(--font-playfair)" }}
-        >
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all ${scrolled ? "bg-[#f7f5ef]/90 backdrop-blur-xl border-b border-black/10" : ""}`}>
+      <nav className="shell h-20 flex items-center justify-between">
+        <a href="#home" className="font-bold tracking-[-.03em]" aria-label="Daryl Lai, home">
           Daryl Lai
         </a>
 
-        {/* Desktop Links */}
-        <ul className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className="text-sm font-dm text-subtle hover:text-ink transition-colors duration-300 tracking-wide relative group"
-              >
-                {link.label}
-                <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-clay group-hover:w-full transition-all duration-300" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="hidden md:flex items-center gap-7">
+          {links.map(([label, href]) => <a key={href} href={href} className="text-sm font-semibold hover:text-[#3157ff] transition-colors">{label}</a>)}
+        </div>
 
-        {/* Mobile Hamburger */}
-        <button
-          className="md:hidden flex flex-col gap-1.5 p-2 -mr-2"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          <span
-            className={`block w-5 h-px bg-ink transition-all duration-300 ${
-              menuOpen ? "rotate-45 translate-y-2" : ""
-            }`}
-          />
-          <span
-            className={`block w-5 h-px bg-ink transition-all duration-300 ${
-              menuOpen ? "opacity-0" : ""
-            }`}
-          />
-          <span
-            className={`block w-5 h-px bg-ink transition-all duration-300 ${
-              menuOpen ? "-rotate-45 -translate-y-2" : ""
-            }`}
-          />
+        <button className="md:hidden w-11 h-11 rounded-full border border-black/20 grid place-items-center" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation">
+          <span className="text-xl leading-none">{open ? "×" : "≡"}</span>
         </button>
       </nav>
 
-      {/* Mobile Menu */}
-      <div
-        className={`md:hidden transition-all duration-300 overflow-hidden ${
-          menuOpen ? "max-h-64 opacity-100" : "max-h-0 opacity-0"
-        }`}
-      >
-        <ul className="px-6 pb-6 flex flex-col gap-4 border-t border-border/40 pt-4 bg-paper/80 backdrop-blur-lg">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className="text-sm font-dm text-subtle hover:text-ink transition-colors tracking-wide"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {open && (
+        <div className="md:hidden bg-[#f7f5ef] border-y border-black/10 px-5 py-5">
+          <div className="flex flex-col gap-4">
+            {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)} className="text-2xl font-bold tracking-tight">{label}</a>)}
+          </div>
+        </div>
+      )}
     </header>
   );
 }
