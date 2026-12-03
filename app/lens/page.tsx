@@ -1,42 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import Arrow from "@/components/Arrow";
+import ViewfinderHero from "@/components/lens/ViewfinderHero";
 import { collectionMeta, collections } from "@/content/collections";
+import { playHeroShots } from "@/content/play-hero";
 
 export default function LensHome() {
   return (
     <main>
-      <section className="relative flex min-h-[100svh] items-center overflow-hidden">
-        {/* The camera, cut out of its white studio background, floating behind the words. */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-[12%] w-[92vw] -translate-x-1/2 opacity-40 md:left-auto md:right-[2%] md:top-1/2 md:w-[min(620px,48vw)] md:-translate-x-0 md:-translate-y-1/2 md:opacity-70"
-        >
-          <div className="play-camera">
-            <Image src="/play/xt30.webp" alt="" width={612} height={420} priority sizes="(max-width: 768px) 92vw, 720px" className="h-auto w-full" />
-          </div>
-        </div>
-        <div className="shell relative pt-40 pb-24 md:py-32">
-          <h1 className="lens-display reveal">Hi, I&apos;m Daryl.</h1>
-          <p className="lens-serif reveal mt-5 max-w-[22ch] text-[clamp(26px,3.4vw,42px)] leading-[1.15] text-fg-muted" style={{ animationDelay: "120ms" }}>
-            Part-time learner, part-time <em>photographer</em>.
-          </p>
-          <a
-            href="https://www.instagram.com/dryl.jpeg/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Instagram, @dryl.jpeg"
-            className="reveal mt-10 inline-grid h-12 w-12 place-items-center rounded-full border border-[var(--line)] text-fg transition-colors hover:bg-fg hover:text-canvas"
-            style={{ animationDelay: "240ms" }}
-          >
-            <svg aria-hidden width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <rect x="3" y="3" width="18" height="18" rx="5" />
-              <circle cx="12" cy="12" r="4.2" />
-              <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
-            </svg>
-          </a>
-        </div>
-      </section>
+      <ViewfinderHero shots={playHeroShots} />
 
       <section id="collections" className="section" aria-labelledby="collections-title">
         <div className="shell">
