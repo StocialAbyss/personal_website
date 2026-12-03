@@ -15,11 +15,18 @@ export default function LensHome() {
             Part-time learner, part-time <em>photographer</em>.
           </p>
           <a
-            href="#collections"
-            className="reveal mt-10 inline-flex items-center gap-2 text-sm font-semibold underline decoration-[var(--line)] underline-offset-[6px] transition-colors hover:decoration-current"
+            href="https://www.instagram.com/dryl.jpeg/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Instagram, @dryl.jpeg"
+            className="reveal mt-10 inline-grid h-12 w-12 place-items-center rounded-full border border-[var(--line)] text-fg transition-colors hover:bg-fg hover:text-canvas"
             style={{ animationDelay: "240ms" }}
           >
-            {collections.length} collections <Arrow dir="down" />
+            <svg aria-hidden width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
+            </svg>
           </a>
         </div>
       </section>
