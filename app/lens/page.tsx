@@ -1,21 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
+import { collections, formatMonth, lensHero } from "@/content/collections";
 
-// Placeholder Lens home for the mode system (step 3). Step 5 replaces the
-// collections section with the grid from content/collections.ts.
 export default function LensHome() {
   return (
     <main>
-      <section className="relative h-[100svh] min-h-[540px] overflow-hidden">
+      <section className="relative h-[100svh] min-h-[540px] overflow-hidden bg-black">
         <Image
-          src="/photography/DSCN4158.jpg"
-          alt="A pavilion reflected in a still pond, with green hills behind"
+          src={lensHero.src}
+          alt={lensHero.alt}
           fill
           priority
+          placeholder="blur"
+          blurDataURL={lensHero.blurDataURL}
           sizes="100vw"
-          className="object-cover object-[50%_55%]"
+          className="object-cover object-[50%_45%]"
         />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/0 to-black/75" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/0 to-black/70" />
         <div className="absolute inset-x-0 bottom-0">
           <div className="shell pb-14 md:pb-20 text-[#ecebe6]">
             <h1 className="lens-display">What I see.</h1>
@@ -26,12 +27,32 @@ export default function LensHome() {
         </div>
       </section>
 
-      <section id="collections" className="section">
+      <section id="collections" className="section" aria-labelledby="collections-title">
         <div className="shell">
-          <h2 className="lens-title">Collections</h2>
-          <p className="mt-5 max-w-xl leading-relaxed text-fg-muted">
-            Trips from Taiwan, Hong Kong, Qingyuan and Chongqing are being edited and will appear here as collections.
-          </p>
+          <h2 id="collections-title" className="lens-title">Collections</h2>
+          <ul className="mt-12 grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 md:mt-16">
+            {collections.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/lens/${c.slug}`} className="group block">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-white/5">
+                    <Image
+                      src={c.cover.src}
+                      alt=""
+                      fill
+                      placeholder="blur"
+                      blurDataURL={c.cover.blurDataURL}
+                      sizes="(max-width: 640px) calc(100vw - 28px), (max-width: 1024px) 50vw, 380px"
+                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <h3 className="lens-serif mt-5 text-[28px] leading-tight">{c.place}</h3>
+                  <p className="mt-1 text-sm text-fg-muted tabular-nums">
+                    {formatMonth(c.date)} · {c.photos.length} photos
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -43,10 +64,14 @@ export default function LensHome() {
               I&apos;m Daryl, a FinTech undergraduate in Singapore. By day I build data and machine learning systems; this is
               what I notice when I&apos;m away from the keyboard.
             </p>
-            <Link
-              href="/#projects"
-              className="inline-flex items-center gap-2 font-semibold text-fg underline decoration-line underline-offset-[6px] hover:decoration-accent transition-colors"
-            >
+            <p>
+              More on Instagram at{" "}
+              <a href="https://www.instagram.com/dryl.jpeg/" target="_blank" rel="noreferrer" className="lens-link text-fg">
+                @dryl.jpeg
+              </a>
+              .
+            </p>
+            <Link href="/#projects" className="lens-link inline-flex items-center gap-2 font-semibold text-fg">
               See what I build <span className="arrow inline-block" aria-hidden>→</span>
             </Link>
           </div>

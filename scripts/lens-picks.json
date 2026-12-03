@@ -1,0 +1,125 @@
+{
+  "sourceRoot": "C:/Users/daryl/Desktop/EditedPhotos",
+  "hero": {
+    "collection": "taiwan-2025",
+    "file": "DSCF2685.jpg"
+  },
+  "collections": {
+    "taiwan-2025": {
+      "folder": "PioneerTaiwan2024",
+      "cover": "DSCF2791.jpg",
+      "files": [
+        "DSCF2211.jpg",
+        "DSCF2302.jpg",
+        "DSCF2321.jpg",
+        "DSCF2357.jpg",
+        "DSCF2375.jpg",
+        "DSCF2409.jpg",
+        "DSCF2422.jpg",
+        "DSCF2495.jpg",
+        "DSCF2685.jpg",
+        "DSCF2791.jpg",
+        "DSCF2854.jpg",
+        "DSCF2954.jpg",
+        "DSCF3007.jpg",
+        "DSCF3076.jpg",
+        "DSCF3078.jpg",
+        "DSCF3091.jpg",
+        "DSCF3128.jpg"
+      ]
+    },
+    "hong-kong-2024": {
+      "folder": "HongKong",
+      "cover": "DSCN5973.jpg",
+      "files": [
+        "DSCN5806.jpg",
+        "DSCN5826.jpg",
+        "DSCN5832.jpg",
+        "DSCN5841.jpg",
+        "DSCN5866.jpg",
+        "DSCN5879.jpg",
+        "DSCN5890.jpg",
+        "DSCN5918.jpg",
+        "DSCN5927.jpg",
+        "DSCN5945.jpg",
+        "DSCN5955.jpg",
+        "DSCN5963.jpg",
+        "DSCN5973.jpg",
+        "DSCN5980.jpg"
+      ]
+    },
+    "chongqing-2024": {
+      "folder": "ChongQingChina",
+      "cover": "DSCN4622.jpg",
+      "files": [
+        "DSCN4558.jpg",
+        "DSCN4589.jpg",
+        "DSCN4608.jpg",
+        "DSCN4620.jpg",
+        "DSCN4622.jpg",
+        "DSCN4653.jpg",
+        "DSCN4747.jpg",
+        "DSCN4839.jpg",
+        "DSCN4858.jpg",
+        "DSCN4884.jpg",
+        "DSCN4929.jpg",
+        "DSCN4978.jpg",
+        "DSCN5004.jpg"
+      ]
+    },
+    "hong-kong-2023": {
+      "folder": "HongKong",
+      "cover": "DSCN3232.jpg",
+      "files": [
+        "DSCN3113.jpg",
+        "DSCN3116.jpg",
+        "DSCN3121.jpg",
+        "DSCN3123.jpg",
+        "DSCN3141.jpg",
+        "DSCN3201.jpg",
+        "DSCN3210.jpg",
+        "DSCN3213.jpg",
+        "DSCN3232.jpg",
+        "DSCN3237.jpg"
+      ]
+    },
+    "qingyuan-2023": {
+      "folder": "QingYuan,China",
+      "cover": "DSCN2979.jpg",
+      "files": [
+        "DSCN2839.jpg",
+        "DSCN2840.jpg",
+        "DSCN2843.jpg",
+        "DSCN2855.jpg",
+        "DSCN2857.jpg",
+        "DSCN2862.jpg",
+        "DSCN2933.jpg",
+        "DSCN2962.jpg",
+        "DSCN2979.jpg",
+        "DSCN3002.jpg",
+        "DSCN3013.jpg",
+        "DSCN3018.jpg"
+      ]
+    },
+    "taiwan-2022": {
+      "folder": "TaiwanOld",
+      "cover": "DSCN1317.jpg",
+      "files": [
+        "DSCN1246.jpg",
+        "DSCN1250.jpg",
+        "DSCN1272.jpg",
+        "DSCN1299.jpg",
+        "DSCN1317.jpg",
+        "DSCN1331.jpg",
+        "DSCN1334.jpg",
+        "DSCN1340.jpg",
+        "DSCN1388.jpg",
+        "DSCN1392.jpg",
+        "DSCN1411.jpg",
+        "Taiwan_20112022_-01.jpg",
+        "Taiwan_20112022_-03.jpg",
+        "Taiwan_20112022_-13.jpg"
+      ]
+    }
+  }
+}

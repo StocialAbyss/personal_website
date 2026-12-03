@@ -29,21 +29,55 @@
   --display-weight: 800;
 }
 
-/* Lens values are provisional until the Lens look is chosen (Plan.md:
-   warm accent or monochrome, serif or sans headings). */
+/* Lens: monochrome, so the photos carry all the colour. Headings in
+   Newsreader, self-hosted from /public/fonts (only Lens pages load it). */
 [data-mode="lens"] {
   color-scheme: dark;
   --canvas: #0f0f0e;
   --fg: #ecebe6;
   --fg-muted: rgba(236, 235, 230, 0.66);
   --line: rgba(236, 235, 230, 0.16);
-  --accent: #d9a55b;
-  --accent-fg: #141414;
+  --accent: #ecebe6;
+  --accent-fg: #0f0f0e;
   --nav-bg: rgba(15, 15, 14, 0.82);
-  --selection-bg: #d9a55b;
-  --selection-fg: #141414;
-  --font-display: Georgia, "Times New Roman", serif;
+  --selection-bg: #ecebe6;
+  --selection-fg: #0f0f0e;
+  --font-display: "Newsreader", Georgia, serif;
   --display-weight: 400;
+  scrollbar-color: rgba(236, 235, 230, 0.28) #0f0f0e;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 * { box-sizing: border-box; }
@@ -76,6 +110,17 @@ a:hover .arrow { transform: translate(3px, -3px); }
 /* Lens display type */
 .lens-display { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(52px, 9vw, 96px); line-height: .95; letter-spacing: -.02em; }
 .lens-title { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(34px, 4.5vw, 56px); line-height: 1.05; letter-spacing: -.015em; }
+.lens-serif { font-family: var(--font-display); font-weight: var(--display-weight); }
+.lens-link { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 6px; transition: text-decoration-color .2s ease; }
+.lens-link:hover { text-decoration-color: currentColor; }
+
+/* Lightbox */
+.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0a0a09; color: #ecebe6; }
+.lightbox::backdrop { background: #0a0a09; }
+.lightbox[open] { animation: lightbox-in .24s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes lightbox-in { from { opacity: 0; } }
+.lightbox-photo { animation: photo-in .32s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes photo-in { from { opacity: 0; filter: blur(6px); } }
 
 /* Mode switch: the new mode opens like an aperture from the toggle. */
 ::view-transition-old(root),
