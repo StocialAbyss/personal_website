@@ -12,7 +12,7 @@ const BLINK = 260; // ms the shutter is closed
 // electronic viewfinder. Every few seconds the focus box locks, the shutter
 // blinks and the next photo comes up with its real settings in the readout.
 // With reduced motion on, photos cross-fade instead of blinking.
-export default function ViewfinderHero({ shots }: { shots: PlayHeroShot[] }) {
+export default function ViewfinderHero({ shots, active = true }: { shots: PlayHeroShot[]; active?: boolean }) {
   const [index, setIndex] = useState(0);
   const [blink, setBlink] = useState(false);
   const [locking, setLocking] = useState(false);
@@ -28,7 +28,7 @@ export default function ViewfinderHero({ shots }: { shots: PlayHeroShot[] }) {
   }, []);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || !active) return;
     const timers: number[] = [];
     const tick = window.setInterval(() => {
       if (document.visibilityState !== "visible") return;
@@ -49,7 +49,7 @@ export default function ViewfinderHero({ shots }: { shots: PlayHeroShot[] }) {
       window.clearInterval(tick);
       timers.forEach(window.clearTimeout);
     };
-  }, [paused, reduced, shots.length]);
+  }, [paused, active, reduced, shots.length]);
 
   const shot = shots[index];
   const pad = (n: number) => String(n).padStart(3, "0");
@@ -125,6 +125,13 @@ export default function ViewfinderHero({ shots }: { shots: PlayHeroShot[] }) {
               <circle cx="12" cy="12" r="4.2" />
               <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
             </svg>
+          </a>
+          <a
+            href="#collections"
+            className="reveal mono ml-5 inline-block align-middle text-xs tracking-[.12em] text-[#ecebe6]/80 underline decoration-white/30 underline-offset-4 hover:text-[#ecebe6] hover:decoration-current"
+            style={{ animationDelay: "300ms" }}
+          >
+            COLLECTIONS ↓
           </a>
 
           {/* Readout bar */}
