@@ -17,7 +17,7 @@ export default function Hero() {
               Hey, I&apos;m Daryl — a FinTech undergraduate building machine learning, analytics, and cloud solutions with a practical eye for business impact.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href="#projects" className="rounded-full bg-[#141414] text-white px-6 py-3.5 font-bold hover:bg-[#3157ff] transition-colors">Explore my work ↓</a>
+              <a href="#projects" className="rounded-full bg-[#141414] text-white px-6 py-3.5 font-bold hover:bg-[#3157ff] transition-colors">See my work ↓</a>
               <a href="mailto:daryllai28@gmail.com" className="rounded-full border border-black/25 px-6 py-3.5 font-bold hover:bg-white transition-colors">Say hello <span className="arrow inline-block">↗</span></a>
             </div>
           </div>
@@ -34,8 +34,8 @@ export default function Hero() {
         </div>
 
         <div className="mt-20 pt-5 border-t border-black/20 flex flex-wrap justify-between gap-4 text-xs font-bold uppercase tracking-[.12em]">
-          <span>Python · SQL · C# · Java</span>
-          <span>ML · ETL · Power BI · AWS</span>
+          <span>Python · SQL · PySpark</span>
+          <span>AWS · PostgreSQL · Java</span>
           <span>Scroll to explore ↓</span>
         </div>
       </div>

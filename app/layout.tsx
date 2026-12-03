@@ -11,6 +11,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://daryllaiwh.vercel.app"),
   title: "Daryl Lai — FinTech & Data Portfolio",
   description:
     "Portfolio of Daryl Lai, an Applied Computing (FinTech) undergraduate building data, machine learning, and cloud solutions in Singapore.",

@@ -1,34 +1,56 @@
-"use client";
+import Link from "next/link";
+import ProjectMedia from "@/components/ProjectMedia";
+import MoreProjects from "@/components/MoreProjects";
+import { featuredProjects, moreProjects, type Project } from "@/content/projects";
 
-import { useInView } from "@/hooks/useInView";
-import { projects, type Project } from "@/content/projects";
+// Frame colours cycle through the brand palette, one per featured card.
+const frames = ["bg-[#3157ff]", "bg-[#ffb6d6]", "bg-[#d9ff62]", "bg-[#f7f5ef]"];
 
-// Card colours cycle by position; content comes from content/projects.ts.
-const cardColors = [
-  "bg-[#3157ff] text-white",
-  "bg-[#ffb6d6] text-[#141414]",
-  "bg-[#d9ff62] text-[#141414]",
-];
-
-function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const [ref, visible] = useInView(0.08);
-  const color = cardColors[index % cardColors.length];
-  const number = String(index + 1).padStart(2, "0");
+function FeaturedCard({ project, index }: { project: Project; index: number }) {
+  const cover = project.images[0];
   return (
-    <article ref={ref as React.RefObject<HTMLElement>} className={`rounded-[28px] border-2 border-black overflow-hidden transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`} style={{ transitionDelay: `${index * 90}ms` }}>
-      <div className={`${color} p-6 md:p-8 min-h-[235px] flex flex-col justify-between`}>
-        <div className="flex justify-between items-start gap-6">
-          <span className="eyebrow">{project.context}</span>
-          <span className="font-black text-3xl tracking-[-.08em]">{number}</span>
-        </div>
-        <h3 className="text-3xl md:text-4xl font-extrabold leading-[.95] tracking-[-.05em] max-w-md">{project.title}</h3>
+    <article className="group relative flex flex-col overflow-hidden rounded-[28px] bg-white text-[#141414] transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1">
+      <div className={`${frames[index % frames.length]} p-5 md:p-7`}>
+        {cover && (
+          <ProjectMedia
+            image={cover}
+            sizes="(max-width: 768px) 92vw, 560px"
+            className="aspect-[16/10] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.015]"
+          />
+        )}
       </div>
-      <div className="bg-white text-[#141414] p-6 md:p-8">
-        <p className="leading-relaxed muted min-h-[96px]">{project.summary}</p>
-        <ul className="mt-6 space-y-2 border-t border-black/15 pt-5">
-          {project.highlights.map((item) => <li key={item} className="flex items-center gap-3 text-sm font-semibold"><span className="text-[#3157ff]">●</span>{item}</li>)}
+
+      <div className="flex flex-1 flex-col p-6 md:p-8">
+        <p className="text-sm font-semibold text-black/55">{project.context}</p>
+        <h3 className="mt-2 text-3xl md:text-[2.5rem] font-extrabold leading-[1] tracking-[-.04em]">
+          <Link href={`/work/${project.slug}`} className="after:absolute after:inset-0 after:content-['']">
+            {project.title}
+          </Link>
+        </h3>
+        <p className="mt-4 leading-relaxed text-black/70">{project.outcome}</p>
+
+        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
+          {project.stack.map((item) => (
+            <li key={item} className="pill">{item}</li>
+          ))}
         </ul>
-        <div className="mt-6 flex flex-wrap gap-2">{project.stack.map((item) => <span className="pill" key={item}>{item}</span>)}</div>
+
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-7">
+          <span className="font-bold text-[#3157ff]" aria-hidden>
+            See the project <span className="arrow inline-block">→</span>
+          </span>
+          {project.links.repo && (
+            <a
+              href={project.links.repo}
+              target="_blank"
+              rel="noreferrer"
+              className="relative z-10 rounded-full border border-black/20 px-4 py-2 text-sm font-bold hover:bg-[#d9ff62] transition-colors"
+            >
+              GitHub <span className="arrow inline-block">↗</span>
+              <span className="sr-only"> repository for {project.title}</span>
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
@@ -38,14 +60,20 @@ export default function Projects() {
   return (
     <section id="projects" className="section bg-[#141414] text-white">
       <div className="shell">
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_360px] gap-8 items-end mb-14">
-          <div>
-            <p className="eyebrow text-[#d9ff62] mb-5">Featured work</p>
-            <h2 className="section-title">Things I&apos;ve built.</h2>
-          </div>
-          <p className="text-white/65 leading-relaxed">Selected projects across risk analytics, natural language processing, and application development.</p>
+        <div className="mb-14 grid grid-cols-1 items-end gap-6 md:grid-cols-[1fr_360px]">
+          <h2 className="section-title">Things I&apos;ve built.</h2>
+          <p className="leading-relaxed text-white/65">
+            Big data pipelines, databases, web apps and a game: recent university and personal projects, each with its code on GitHub.
+          </p>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">{projects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}</div>
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {featuredProjects.map((project, index) => (
+            <FeaturedCard key={project.slug} project={project} index={index} />
+          ))}
+        </div>
+
+        <MoreProjects projects={moreProjects} />
       </div>
     </section>
   );

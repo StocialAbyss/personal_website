@@ -1,7 +1,8 @@
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import About from "@/components/About";
-import Photography from "@/components/Photography";
+import Skills from "@/components/Skills";
+import LensTeaser from "@/components/LensTeaser";
 import Contact from "@/components/Contact";
 
 export default function WorkHome() {
@@ -10,7 +11,8 @@ export default function WorkHome() {
       <Hero />
       <Projects />
       <About />
-      <Photography />
+      <Skills />
+      <LensTeaser />
       <Contact />
     </main>
   );
