@@ -1,42 +1,51 @@
 import Image from "next/image";
+import Link from "next/link";
+import Arrow from "@/components/Arrow";
 
 export default function Hero() {
   return (
-    <section id="home" className="min-h-screen pt-28 pb-10 flex items-center overflow-hidden">
+    <section id="home" className="overflow-hidden pt-28 pb-16 md:pt-32 lg:flex lg:min-h-screen lg:items-center lg:pb-10">
       <div className="shell w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_290px] gap-12 lg:gap-16 items-end">
+        <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-[1fr_290px] lg:gap-16">
           <div className="reveal min-w-0">
-            <div className="flex items-center gap-3 mb-8">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#3157ff]" />
-              <p className="eyebrow">Singapore · Applied Computing (FinTech)</p>
-            </div>
             <h1 className="display max-w-4xl">
-              I turn data into <span className="text-[#3157ff]">decisions.</span>
+              I turn data into <span className="text-blue">decisions.</span>
             </h1>
-            <p className="mt-8 text-lg md:text-xl leading-relaxed max-w-2xl muted">
-              Hey, I&apos;m Daryl — a FinTech undergraduate building machine learning, analytics, and cloud solutions with a practical eye for business impact.
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed muted md:mt-8 md:text-xl">
+              Hey, I&apos;m Daryl, a FinTech undergraduate at SIT in Singapore. I build data and machine learning systems, most
+              recently{" "}
+              <Link href="/work/quant-kings" className="font-semibold text-fg underline decoration-blue decoration-2 underline-offset-4 hover:text-blue transition-colors">
+                a weekly downside-risk watchlist for 505 S&amp;P 500 stocks
+              </Link>{" "}
+              on AWS EMR.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href="#projects" className="rounded-full bg-[#141414] text-white px-6 py-3.5 font-bold hover:bg-[#3157ff] transition-colors">See my work ↓</a>
-              <a href="mailto:daryllai28@gmail.com" className="rounded-full border border-black/25 px-6 py-3.5 font-bold hover:bg-white transition-colors">Say hello <span className="arrow inline-block">↗</span></a>
+              <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-bold text-white hover:bg-blue transition-colors">
+                See my work <Arrow dir="down" />
+              </a>
+              <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-ink/25 px-6 py-3.5 font-bold hover:bg-white transition-colors">
+                Say hello <Arrow dir="up-right" />
+              </a>
             </div>
           </div>
 
-          <div className="relative justify-self-center lg:justify-self-end reveal" style={{ animationDelay: "140ms" }}>
-            <div className="absolute -inset-5 rounded-[52%_48%_45%_55%] bg-[#d9ff62] rotate-6" />
-            <div className="relative w-[250px] h-[300px] md:w-[280px] md:h-[340px] rounded-[48%_52%_46%_54%] overflow-hidden border-2 border-black">
-              <Image src="/portrait.jpg" alt="Daryl Lai" fill priority sizes="280px" className="object-cover object-top" />
+          <div className="reveal relative justify-self-start lg:justify-self-end" style={{ animationDelay: "140ms" }}>
+            <div aria-hidden className="absolute -inset-4 rotate-6 rounded-[52%_48%_45%_55%] bg-lime md:-inset-5" />
+            <div className="relative h-[216px] w-[180px] overflow-hidden rounded-[48%_52%_46%_54%] border-2 border-ink md:h-[340px] md:w-[280px]">
+              <Image src="/portrait.jpg" alt="Daryl Lai" fill priority sizes="(max-width: 768px) 180px, 280px" className="object-cover object-top" />
             </div>
-            <div className="absolute -right-7 bottom-8 bg-[#3157ff] text-white rounded-full w-24 h-24 grid place-items-center text-center text-xs font-bold leading-tight rotate-6 border-2 border-black">
+            <div
+              aria-hidden
+              className="absolute -right-6 bottom-4 grid h-[72px] w-[72px] rotate-6 place-items-center rounded-full border-2 border-ink bg-blue text-center text-[11px] font-bold leading-tight text-white md:-right-4 md:bottom-8 md:h-24 md:w-24 md:text-xs"
+            >
               Data<br />+ ideas
             </div>
           </div>
         </div>
 
-        <div className="mt-20 pt-5 border-t border-black/20 flex flex-wrap justify-between gap-4 text-xs font-bold uppercase tracking-[.12em]">
+        <div className="mt-20 hidden flex-wrap justify-between gap-4 border-t border-ink/20 pt-5 text-xs font-bold uppercase tracking-[.12em] md:flex">
           <span>Python · SQL · PySpark</span>
           <span>AWS · PostgreSQL · Java</span>
-          <span>Scroll to explore ↓</span>
         </div>
       </div>
     </section>

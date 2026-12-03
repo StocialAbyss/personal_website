@@ -75,7 +75,7 @@ export default function ModeToggle() {
               aria-describedby={m === "lens" && hint ? "lens-hint" : undefined}
               onClick={(event) => switchTo(m, event)}
               className={`relative z-10 h-9 rounded-full px-4 text-sm font-semibold transition-colors duration-300 ${
-                active ? "text-canvas" : "text-fg hover:text-accent"
+                active ? "text-canvas" : "text-fg hover:opacity-70"
               }`}
             >
               {MODE_LABEL[m]}
@@ -87,6 +87,7 @@ export default function ModeToggle() {
       {hint && (
         <div
           id="lens-hint"
+          role="status"
           className="hint-in absolute right-0 top-full mt-3 flex w-max max-w-[min(17rem,calc(100vw-2rem))] items-start gap-3 rounded-2xl bg-fg py-3 pl-4 pr-3 text-sm leading-snug text-canvas shadow-[0_10px_30px_rgba(0,0,0,.18)]"
         >
           <span>Switch to Lens to see my photography</span>

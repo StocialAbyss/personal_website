@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import Arrow from "@/components/Arrow";
 import ProjectMedia from "@/components/ProjectMedia";
 import type { Project } from "@/content/projects";
 
@@ -24,17 +25,20 @@ function SmallCard({ project }: { project: Project }) {
             </li>
           ))}
         </ul>
+        {!project.links.repo && !project.links.live && (
+          <p className="mt-auto pt-5 text-sm font-semibold text-white/55">Company code, not public</p>
+        )}
         {(project.links.repo || project.links.live) && (
           <div className="mt-auto flex gap-5 pt-5 text-sm font-bold">
             {project.links.repo && (
-              <a href={project.links.repo} target="_blank" rel="noreferrer" className="hover:text-[#d9ff62] transition-colors">
-                GitHub <span className="arrow inline-block">↗</span>
+              <a href={project.links.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-lime transition-colors">
+                GitHub <Arrow dir="up-right" />
                 <span className="sr-only"> repository for {project.title}</span>
               </a>
             )}
             {project.links.live && (
-              <a href={project.links.live} target="_blank" rel="noreferrer" className="hover:text-[#d9ff62] transition-colors">
-                Live site <span className="arrow inline-block">↗</span>
+              <a href={project.links.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-lime transition-colors">
+                Live site <Arrow dir="up-right" />
                 <span className="sr-only"> for {project.title}</span>
               </a>
             )}
@@ -56,7 +60,7 @@ export default function MoreProjects({ projects }: { projects: Project[] }) {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={gridId}
-        className="inline-flex items-center gap-3 rounded-full border border-white/25 px-6 py-3.5 font-bold hover:bg-white hover:text-[#141414] transition-colors"
+        className="inline-flex items-center gap-3 rounded-full border border-white/25 px-6 py-3.5 font-bold hover:bg-white hover:text-ink transition-colors"
       >
         {open ? "Hide more projects" : `Show ${projects.length} more projects`}
         <svg

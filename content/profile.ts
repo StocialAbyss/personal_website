@@ -23,8 +23,8 @@ export const experience: Role[] = [
   {
     dates: "Jul 2023 – May 2025",
     role: "Combat Engineer Corporal",
-    company: "41 SAR, Singapore Armed Forces",
-    detail: "Supported mission-critical engineering tasks under time pressure; received an AUTC CO Coin and achieved IPPT Gold.",
+    company: "41st Battalion, Singapore Armoured Regiment (41 SAR), Singapore Armed Forces",
+    detail: "Supported mission-critical engineering tasks under time pressure; received a Commanding Officer's Coin (AUTC) and achieved Gold in IPPT, the army's physical fitness test.",
   },
   {
     dates: "Dec 2022 – Feb 2023",
@@ -54,12 +54,12 @@ export type SkillGroup = { name: string; skills: string[] };
 export const skillGroups: SkillGroup[] = [
   { name: "Data", skills: ["Python", "SQL", "PySpark", "Spark ML", "Hadoop", "Hive", "Pandas", "R", "Power BI", "Tableau"] },
   { name: "Backend", skills: ["Java", "PostgreSQL", "MongoDB", "MySQL", "FastAPI", "PHP", "C#"] },
-  { name: "Cloud", skills: ["AWS", "Docker", "Vercel"] },
-  { name: "Tools", skills: ["Git", "Jupyter", "Quarto", "TypeScript", "React", "Next.js", "Excel", "Google Apps Script"] },
+  { name: "Cloud", skills: ["AWS", "Docker"] },
+  { name: "Tools", skills: ["Git", "Quarto", "TypeScript", "React", "Next.js", "Google Apps Script"] },
 ];
 
 export const credentials: string[] = [
   "Bloomberg Market Concepts",
   "SAS Applied Data Analytics",
-  "SCI M9, M9A, HI & RES5",
+  "Insurance licensing exams: SCI M9, M9A, HI and RES5",
 ];

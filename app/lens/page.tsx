@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { collections, formatMonth, lensHero } from "@/content/collections";
+import Arrow from "@/components/Arrow";
+import { collectionMeta, collections, lensHero } from "@/content/collections";
 
 export default function LensHome() {
   return (
@@ -23,6 +24,9 @@ export default function LensHome() {
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#ecebe6]/80">
               Photography keeps me observant: noticing patterns, light, and the small details that make a story feel human.
             </p>
+            <a href="#collections" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#ecebe6] underline decoration-[#ecebe6]/40 underline-offset-[6px] hover:decoration-[#ecebe6] transition-colors">
+              {collections.length} collections <Arrow dir="down" />
+            </a>
           </div>
         </div>
       </section>
@@ -45,9 +49,9 @@ export default function LensHome() {
                       className="object-cover transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]"
                     />
                   </div>
-                  <h3 className="lens-serif mt-5 text-[28px] leading-tight">{c.place}</h3>
+                  <h3 className="lens-serif mt-5 text-[28px] leading-tight">{c.title}</h3>
                   <p className="mt-1 text-sm text-fg-muted tabular-nums">
-                    {formatMonth(c.date)} · {c.photos.length} photos
+                    {collectionMeta(c)} · {c.photos.length} photos
                   </p>
                 </Link>
               </li>
@@ -72,7 +76,7 @@ export default function LensHome() {
               .
             </p>
             <Link href="/#projects" className="lens-link inline-flex items-center gap-2 font-semibold text-fg">
-              See what I build <span className="arrow inline-block" aria-hidden>→</span>
+              See what I build <Arrow />
             </Link>
           </div>
         </div>

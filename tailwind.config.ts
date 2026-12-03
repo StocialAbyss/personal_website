@@ -16,25 +16,12 @@ const config: Config = {
         line: "var(--line)",
         accent: "var(--accent)",
         "accent-fg": "var(--accent-fg)",
-      },
-      keyframes: {
-        fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(28px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-        pulse: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.4" },
-        },
-      },
-      animation: {
-        "fade-up": "fadeUp 0.7s ease forwards",
-        "fade-in": "fadeIn 0.6s ease forwards",
-        pulse: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        // Brand constants for Work sections (same values as :root in globals.css)
+        ink: "#141414",
+        paper: "#f7f5ef",
+        blue: "#3157ff",
+        lime: "#d9ff62",
+        pink: "#ffb6d6",
       },
     },
   },

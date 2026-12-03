@@ -13,9 +13,9 @@ export default function About() {
             </p>
 
             <h3 className="mt-12 text-xl font-extrabold tracking-[-.03em]">Education</h3>
-            <ul className="mt-4 border-t-2 border-black">
+            <ul className="mt-4 border-t-2 border-ink">
               {education.map((item) => (
-                <li key={item.school} className="border-b border-black/20 py-5">
+                <li key={item.school} className="border-b border-ink/20 py-5">
                   <p className="font-bold">{item.award}</p>
                   <p className="mt-1 muted">
                     {item.school}
@@ -27,12 +27,12 @@ export default function About() {
           </div>
 
           <div>
-            <h3 className="sr-only">Experience</h3>
-            <ol className="border-t-2 border-black">
+            <h3 className="text-xl font-extrabold tracking-[-.03em]">Experience</h3>
+            <ol className="mt-4 border-t-2 border-ink">
               {experience.map((item) => (
                 <li
                   key={`${item.company}-${item.role}`}
-                  className="grid grid-cols-1 gap-3 border-b border-black/20 py-7 sm:grid-cols-[150px_1fr] sm:gap-8"
+                  className="grid grid-cols-1 gap-3 border-b border-ink/20 py-7 sm:grid-cols-[150px_1fr] sm:gap-8"
                 >
                   <p className="text-sm font-bold muted tabular-nums">{item.dates}</p>
                   <div>

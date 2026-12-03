@@ -25,7 +25,7 @@ export default function Footer() {
               <a
                 href={item.href}
                 {...(item.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-                className="hover:text-accent transition-colors"
+                className="underline-offset-[6px] decoration-2 hover:underline"
               >
                 {item.label}
                 {item === instagram && <span className="muted font-normal"> @dryl.jpeg</span>}

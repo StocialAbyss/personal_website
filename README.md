@@ -20,7 +20,7 @@ app/
   (work)/work/[slug]/ # Featured project pages: /work/<slug>
   lens/page.tsx       # Lens home: /lens
   lens/[trip]/        # Collection galleries: /lens/<slug>
-components/           # Navbar, ModeToggle, Hero, Projects, About, Skills, LensTeaser, Contact, Footer
+components/           # Navbar, ModeToggle, Hero, Projects, About, Skills, LensTeaser, Contact, Footer, Arrow, CopyEmail
   lens/Gallery.tsx    # Masonry gallery and lightbox
 content/
   projects.ts         # All project data (edit this to add or change projects)
@@ -33,7 +33,7 @@ lib/
 public/
   work/<slug>/        # Project screenshots, charts and share images (og.jpg)
   lens/<slug>/        # Exported Lens photos (metadata stripped)
-  fonts/              # Newsreader, the Lens heading face
+  fonts/              # Bricolage Grotesque (sans, all text) and Newsreader (Lens headings)
 scripts/
   lens-picks.json     # Which original photos go in which collection
   export-lens.mjs     # Resizes, strips EXIF/GPS and exports the picks

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Arrow from "@/components/Arrow";
 import Gallery from "@/components/lens/Gallery";
-import { collections, formatMonth, getCollection } from "@/content/collections";
+import { collectionMeta, collections, formatMonth, getCollection } from "@/content/collections";
 
 export const dynamicParams = false;
 
@@ -16,7 +17,7 @@ type Props = { params: Promise<{ trip: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCollection((await params).trip);
   if (!c) return {};
-  const title = `${c.place}, ${formatMonth(c.date)} — Lens`;
+  const title = `${c.title}, ${formatMonth(c.date)} — Lens`;
   return {
     title,
     description: c.intro,
@@ -32,35 +33,32 @@ export default async function CollectionPage({ params }: Props) {
   const next = collections[(i + 1) % collections.length];
 
   return (
-    <main className="pt-32 md:pt-40">
+    <main className="pt-24 md:pt-40">
       <div className="shell">
         <Link href="/lens#collections" className="inline-flex items-center gap-2 text-sm font-semibold text-fg-muted hover:text-fg transition-colors">
-          <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M10 3L5 8l5 5" />
-          </svg>
-          All collections
+          <Arrow dir="left" /> All collections
         </Link>
 
-        <header className="mt-10 grid gap-6 border-b border-line pb-12 md:mt-14 md:grid-cols-[1fr_1fr] md:items-end md:gap-16 md:pb-16">
+        <header className="mt-6 grid gap-4 border-b border-line pb-8 md:mt-14 md:grid-cols-[1fr_1fr] md:items-end md:gap-16 md:pb-16">
           <div>
-            <h1 className="lens-display">{c.place}</h1>
-            <p className="mt-4 text-fg-muted tabular-nums">
-              {formatMonth(c.date)} · {c.photos.length} photos
+            <h1 className="lens-display">{c.title}</h1>
+            <p className="mt-3 text-fg-muted tabular-nums md:mt-4">
+              {collectionMeta(c)} · {c.photos.length} photos
             </p>
           </div>
-          <p className="max-w-[52ch] text-lg leading-relaxed text-fg-muted">{c.intro}</p>
+          <p className="max-w-[52ch] leading-relaxed text-fg-muted md:text-lg">{c.intro}</p>
         </header>
 
-        <div className="mt-12 md:mt-16">
-          <Gallery photos={c.photos} title={`${c.place}, ${formatMonth(c.date)}`} />
+        <div className="mt-8 md:mt-16">
+          <Gallery photos={c.photos} title={`${c.title}, ${formatMonth(c.date)}`} />
         </div>
 
         {next.slug !== c.slug && (
           <Link href={`/lens/${next.slug}`} className="group mt-20 mb-8 flex items-center justify-between gap-6 border-t border-line pt-10 md:mt-28">
             <div>
               <p className="text-sm font-semibold text-fg-muted">Next collection</p>
-              <p className="lens-title mt-2">{next.place}</p>
-              <p className="mt-1 text-sm text-fg-muted tabular-nums">{formatMonth(next.date)}</p>
+              <p className="lens-title mt-2">{next.title}</p>
+              <p className="mt-1 text-sm text-fg-muted tabular-nums">{collectionMeta(next)}</p>
             </div>
             <div className="relative hidden aspect-[4/3] w-56 shrink-0 overflow-hidden bg-white/5 sm:block">
               <Image

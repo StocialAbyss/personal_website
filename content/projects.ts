@@ -41,7 +41,7 @@ export const projects: Project[] = [
     slug: "quant-kings",
     title: "Quant Kings",
     tier: "featured",
-    context: "INF2006 Big Data · SIT group project",
+    context: "SIT group project · Big Data (INF2006)",
     outcome:
       "A weekly downside-risk watchlist for 505 S&P 500 stocks, built from 13.1 GB of prices, news events and filings on AWS EMR.",
     problem:
@@ -61,10 +61,31 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "fraud-review-platform",
+    title: "Fraud Review Platform",
+    tier: "featured",
+    context: "SIT team of four · Cloud Computing and Big Data (INF2006)",
+    outcome:
+      "Fills a fixed fraud-review budget with the riskiest transactions: 777 of 886 alerts were fraud, against 24 for the baseline. Claude investigates; a person decides.",
+    problem:
+      "Card-not-present fraud is rare, about 3.5% of transactions in this data, so a fraud team cannot review everything and raw accuracy says little. Analysts need a short ranked queue of the likeliest fraud, the evidence behind each case, and a place to record their decisions.",
+    built: [
+      "A gradient-boosted (XGBoost) model trained on real anonymised payment data, read once on 88,581 held-out transactions: average precision 0.533, fifteen times the 0.035 baseline.",
+      "A review budget of 886 alerts that caught 777 labelled frauds (87.7% precision), against 24 for the baseline.",
+      "A FastAPI analyst workspace on AWS ECS Fargate behind a load balancer, with Cognito sign-in, PostgreSQL in a private subnet, scaling from two to four tasks, and six CloudWatch alarms.",
+      "A worker that asks Claude for a cited evidence summary on high-risk cases, shown only if every cited value matches the evidence. The model advises; a person decides.",
+    ],
+    stack: ["Python", "XGBoost", "FastAPI", "AWS ECS", "PostgreSQL", "Claude API"],
+    links: { repo: "https://github.com/BlueberryDealer/fraud-review-platform" },
+    images: [
+      { src: "/work/fraud-review-platform/architecture.webp", alt: "AWS deployment architecture of the fraud review platform", width: 1600, height: 1184, fit: "contain" },
+    ],
+  },
+  {
     slug: "rooflens-sg",
     title: "RoofLens SG",
     tier: "featured",
-    context: "INF2003 Database Systems · SIT, team of five",
+    context: "SIT team of five · Database Systems (INF2003)",
     outcome:
       "Ranks HDB blocks by budget, priorities and commute across 988,657 resale transactions, and explains every score.",
     problem:
@@ -87,7 +108,7 @@ export const projects: Project[] = [
     slug: "inclusivespace",
     title: "InclusiveSpace",
     tier: "featured",
-    context: "INF1005 Web Systems & Technologies · SIT group project",
+    context: "SIT group project · Web Systems (INF1005)",
     outcome:
       "Accessibility-first room booking, with OTP login, Stripe payments and an AI assistant that only recommends rooms that are actually free.",
     problem:
@@ -109,8 +130,8 @@ export const projects: Project[] = [
   {
     slug: "breathless",
     title: "Breathless",
-    tier: "featured",
-    context: "INF1009 Object-Oriented Programming · SIT group project",
+    tier: "more",
+    context: "SIT group project · Object-Oriented Programming (INF1009)",
     outcome:
       "A 2D survival game on a custom Java engine, where quizzes on vaping laws and health effects unlock each level.",
     problem:
@@ -127,19 +148,6 @@ export const projects: Project[] = [
       { src: "/work/breathless/main-menu.webp", alt: "Breathless main menu: dodge the smokers and vapers", width: 1280, height: 750, fit: "cover" },
       { src: "/work/breathless/gameplay.webp", alt: "Gameplay in a school canteen, with the timer, difficulty and health bar", width: 988, height: 586, fit: "cover" },
       { src: "/work/breathless/quiz.webp", alt: "A checkpoint quiz question about lung disease linked to vaping", width: 908, height: 556, fit: "cover" },
-    ],
-  },
-  {
-    slug: "fraud-review-platform",
-    title: "Fraud Review Platform",
-    tier: "more",
-    context: "INF2006 Cloud Computing and Big Data · SIT group project",
-    outcome:
-      "Fills a fixed fraud-review budget with the riskiest transactions: 777 of 886 alerts were fraud, against 24 for the baseline. Claude investigates; a person decides.",
-    stack: ["Python", "XGBoost", "AWS", "Claude API"],
-    links: { repo: "https://github.com/BlueberryDealer/fraud-review-platform" },
-    images: [
-      { src: "/work/fraud-review-platform/architecture.webp", alt: "AWS deployment architecture of the fraud review platform", width: 1600, height: 1184, fit: "contain" },
     ],
   },
   {
@@ -170,7 +178,7 @@ export const projects: Project[] = [
     slug: "hdb-resale-analysis",
     title: "HDB Resale Price Analysis",
     tier: "more",
-    context: "AAI1001 Data Engineering and Visualisation · SIT team project",
+    context: "SIT team project · Data Engineering and Visualisation (AAI1001)",
     outcome: "Explores how HDB resale prices spread by flat type, and how mature and non-mature estates differ.",
     stack: ["R", "Quarto", "tidyverse", "ggplot2"],
     links: { repo: "https://github.com/StocialAbyss/singapore-hdb-resale-analysis" },
@@ -182,7 +190,7 @@ export const projects: Project[] = [
     slug: "airline-review-sentiment",
     title: "Airline Review Sentiment",
     tier: "more",
-    context: "INF1002 Programming Fundamentals · SIT team project",
+    context: "SIT team project · Programming Fundamentals (INF1002)",
     outcome: "Scores airline reviews for sentiment and compares airlines over time, with an 84.7% F1 score on the classification.",
     stack: ["Python", "Pandas", "NLP", "Flask"],
     links: { repo: "https://github.com/StocialAbyss/Airline-Review-Sentiment-Analysis" },

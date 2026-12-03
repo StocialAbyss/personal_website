@@ -22,6 +22,9 @@ export type LensPhoto = {
 
 export type Collection = {
   slug: string;
+  /** Shown large on cards and the collection page. */
+  title: string;
+  /** Country or city, shown with the date. */
   place: string;
   /** "YYYY-MM", from the camera dates. */
   date: string;
@@ -36,6 +39,7 @@ type CollectionEntry = Omit<Collection, "cover" | "photos"> & { cover: string; p
 const entries: CollectionEntry[] = [
   {
     slug: "taiwan-2025",
+    title: "Taipei & Sun Moon Lake",
     place: "Taiwan",
     date: "2025-05",
     intro:
@@ -63,6 +67,7 @@ const entries: CollectionEntry[] = [
   },
   {
     slug: "hong-kong-2024",
+    title: "Hong Kong & Tai O",
     place: "Hong Kong",
     date: "2024-08",
     intro:
@@ -87,6 +92,7 @@ const entries: CollectionEntry[] = [
   },
   {
     slug: "chongqing-2024",
+    title: "Chongqing",
     place: "Chongqing",
     date: "2024-04",
     intro:
@@ -110,6 +116,7 @@ const entries: CollectionEntry[] = [
   },
   {
     slug: "hong-kong-2023",
+    title: "Central & Kowloon",
     place: "Hong Kong",
     date: "2023-04",
     intro:
@@ -130,6 +137,7 @@ const entries: CollectionEntry[] = [
   },
   {
     slug: "qingyuan-2023",
+    title: "Qingyuan",
     place: "Qingyuan",
     date: "2023-04",
     intro:
@@ -152,6 +160,7 @@ const entries: CollectionEntry[] = [
   },
   {
     slug: "taiwan-2022",
+    title: "Taipei & Yehliu",
     place: "Taiwan",
     date: "2022-11",
     intro:
@@ -200,6 +209,11 @@ export const lensHero = collections.find((c) => c.slug === "taiwan-2025")!.photo
 
 export function getCollection(slug: string) {
   return collections.find((c) => c.slug === slug);
+}
+
+/** "Taiwan · May 2025", without repeating a place that is already the title. */
+export function collectionMeta(c: Collection) {
+  return c.title === c.place ? formatMonth(c.date) : `${c.place} · ${formatMonth(c.date)}`;
 }
 
 /** "May 2025" */

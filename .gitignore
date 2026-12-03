@@ -9,3 +9,5 @@ node_modules/
 # Impeccable machine-only config
 .impeccable/config.local.json
 *.tsbuildinfo
+
+.impeccable/live/

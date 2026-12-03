@@ -10,8 +10,9 @@ type NavLink = { label: string; href: string; external?: boolean };
 
 const links: Record<Mode, NavLink[]> = {
   work: [
-    { label: "Work", href: "/#projects" },
+    { label: "Projects", href: "/#projects" },
     { label: "Experience", href: "/#experience" },
+    { label: "Skills", href: "/#skills" },
     { label: "Contact", href: "/#contact" },
   ],
   lens: [
@@ -21,7 +22,7 @@ const links: Record<Mode, NavLink[]> = {
   ],
 };
 
-function NavItem({ link, className, onClick }: { link: NavLink; className: string; onClick?: () => void }) {
+function NavItem({ link, className, onClick, current }: { link: NavLink; className: string; onClick?: () => void; current?: boolean }) {
   if (link.external) {
     return (
       <a href={link.href} target="_blank" rel="noreferrer" className={className} onClick={onClick}>
@@ -30,7 +31,7 @@ function NavItem({ link, className, onClick }: { link: NavLink; className: strin
     );
   }
   return (
-    <Link href={link.href} className={className} onClick={onClick}>
+    <Link href={link.href} className={className} onClick={onClick} aria-current={current ? "location" : undefined}>
       {link.label}
     </Link>
   );
@@ -51,6 +52,43 @@ export default function Navbar() {
 
   useEffect(() => setOpen(false), [pathname]);
 
+  // Which link is "you are here": the section in view on a mode's home page,
+  // the parent section on a project or collection page.
+  const [section, setSection] = useState<string | null>(null);
+  useEffect(() => {
+    if (pathname !== MODE_HOME[mode]) {
+      setSection(null);
+      return;
+    }
+    const ids = links[mode].filter((l) => !l.external).map((l) => l.href.split("#")[1]);
+    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setSection(entry.target.id);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => observer.observe(el));
+    const onTop = () => window.scrollY < 200 && setSection(null);
+    window.addEventListener("scroll", onTop, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onTop);
+    };
+  }, [mode, pathname]);
+
+  const isCurrent = (link: NavLink) => {
+    if (link.external) return false;
+    const id = link.href.split("#")[1];
+    if (pathname.startsWith("/work/")) return id === "projects";
+    if (pathname.startsWith("/lens/")) return id === "collections";
+    return section === id;
+  };
+  const linkStyle = (link: NavLink) =>
+    `underline-offset-[7px] decoration-2 hover:underline ${isCurrent(link) ? "underline" : ""}`;
+
   // Over the Lens hero photo the bar stays transparent with light text.
   const overPhoto = mode === "lens" && pathname === "/lens" && !scrolled && !open;
 
@@ -69,7 +107,7 @@ export default function Navbar() {
           <ul className="hidden md:flex items-center gap-7">
             {links[mode].map((link) => (
               <li key={link.href}>
-                <NavItem link={link} className="text-sm font-semibold hover:text-accent transition-colors" />
+                <NavItem link={link} current={isCurrent(link)} className={`text-sm font-semibold ${linkStyle(link)}`} />
               </li>
             ))}
           </ul>
@@ -96,7 +134,7 @@ export default function Navbar() {
           <ul className="flex flex-col gap-4">
             {links[mode].map((link) => (
               <li key={link.href}>
-                <NavItem link={link} onClick={() => setOpen(false)} className="text-2xl font-bold tracking-tight" />
+                <NavItem link={link} current={isCurrent(link)} onClick={() => setOpen(false)} className={`text-2xl font-bold tracking-tight ${linkStyle(link)}`} />
               </li>
             ))}
           </ul>

@@ -1,17 +1,28 @@
+import Arrow from "@/components/Arrow";
+import CopyEmail from "@/components/CopyEmail";
+
 export default function Contact() {
   return (
     <section id="contact" className="section">
       <div className="shell">
-        <div className="rounded-[32px] border-2 border-black bg-[#ffb6d6] p-7 md:p-14 relative overflow-hidden">
-          <span className="absolute -right-8 -top-12 text-[180px] font-black leading-none text-white/35 select-none">@</span>
+        <div className="relative overflow-hidden rounded-[32px] border-2 border-ink bg-pink p-7 md:p-14">
+          <span aria-hidden className="absolute -right-8 -top-12 select-none text-[180px] font-extrabold leading-none text-white/35">
+            @
+          </span>
           <div className="relative max-w-4xl">
-            <p className="eyebrow mb-6">Let&apos;s connect</p>
-            <h2 className="section-title">Have a challenge worth solving?</h2>
-            <p className="mt-7 text-lg md:text-xl leading-relaxed max-w-2xl">I&apos;m always open to conversations about data, FinTech, machine learning, and thoughtful collaborations.</p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a href="mailto:daryllai28@gmail.com" className="rounded-full bg-[#141414] text-white px-6 py-3.5 font-bold hover:bg-[#3157ff] transition-colors">Email me <span className="arrow inline-block">↗</span></a>
-              <a href="https://www.linkedin.com/in/daryllaiwhlyk/" target="_blank" rel="noreferrer" className="rounded-full bg-white border border-black px-6 py-3.5 font-bold hover:bg-[#d9ff62] transition-colors">LinkedIn <span className="arrow inline-block">↗</span></a>
-              <a href="https://github.com/StocialAbyss" target="_blank" rel="noreferrer" className="rounded-full bg-white border border-black px-6 py-3.5 font-bold hover:bg-[#d9ff62] transition-colors">GitHub <span className="arrow inline-block">↗</span></a>
+            <h2 className="section-title">Say hello.</h2>
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed md:text-xl">
+              Email is the quickest way to reach me, about data, FinTech, machine learning or photos. I&apos;m also on LinkedIn and
+              GitHub.
+            </p>
+            <CopyEmail className="mt-9" />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="https://www.linkedin.com/in/daryllaiwhlyk/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-ink bg-white px-6 py-3.5 font-bold hover:bg-lime transition-colors">
+                LinkedIn <Arrow dir="up-right" />
+              </a>
+              <a href="https://github.com/StocialAbyss" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-ink bg-white px-6 py-3.5 font-bold hover:bg-lime transition-colors">
+                GitHub <Arrow dir="up-right" />
+              </a>
             </div>
           </div>
         </div>
