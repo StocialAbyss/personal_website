@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import ViewfinderHero from "@/components/lens/ViewfinderHero";
+import { glideTo } from "@/lib/glide";
 import type { PlayHeroShot } from "@/content/play-hero";
 
 // The Play hero is an intro you click through. While it's up, the page can't
@@ -122,7 +123,12 @@ export default function IrisStage({ shots, subtitle }: { shots: PlayHeroShot[]; 
           </h2>
           <p className="mono mt-6 text-xs tracking-[.08em] text-fg-muted md:text-sm">{subtitle}</p>
           {phase === "open" && (
-            <a href="#collections" className="reveal mono mt-12 inline-block text-xs tracking-[.14em] text-fg-muted hover:text-fg">
+            <a
+              href="#collections"
+              onClick={(e) => {
+                if (glideTo("#collections", 1000)) e.preventDefault();
+              }}
+              className="reveal mono mt-12 inline-block text-xs tracking-[.14em] text-fg-muted hover:text-fg">
               SCROLL ↓
             </a>
           )}

@@ -2,8 +2,7 @@
 
 import { useEffect, useState, type MouseEvent } from "react";
 import Arrow from "@/components/Arrow";
-
-const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+import { glideTo } from "@/lib/glide";
 
 // "Scroll down" prompt at the bottom of the hero. Clicking glides down to the
 // target section; the prompt fades out once the visitor starts scrolling and
@@ -18,30 +17,8 @@ export default function ScrollCue({ href }: { href: string }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Animate the scroll ourselves so the glide happens in every browser, rather
-  // than relying on CSS scroll-behavior (which some setups turn off).
   function glide(e: MouseEvent<HTMLAnchorElement>) {
-    const target = document.querySelector<HTMLElement>(href);
-    if (!target) return;
-    e.preventDefault();
-    const from = window.scrollY;
-    const to = target.getBoundingClientRect().top + from;
-    const duration = 900;
-    const start = performance.now();
-    const root = document.documentElement;
-    const previous = root.style.scrollBehavior;
-    root.style.scrollBehavior = "auto";
-    const step = (now: number) => {
-      const t = Math.min((now - start) / duration, 1);
-      window.scrollTo(0, from + (to - from) * easeInOutCubic(t));
-      if (t < 1) requestAnimationFrame(step);
-      else {
-        root.style.scrollBehavior = previous;
-        history.replaceState(null, "", href);
-        target.focus({ preventScroll: true });
-      }
-    };
-    requestAnimationFrame(step);
+    if (glideTo(href)) e.preventDefault();
   }
 
   return (
