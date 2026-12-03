@@ -34,7 +34,7 @@ export default function LensTeaser() {
             onClick={(e) => go("/lens", e)}
             className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-[#ecebe6] px-6 py-3.5 font-bold text-ink hover:bg-white transition-colors md:self-auto"
           >
-            Switch to Lens <Arrow />
+            Switch to Play <Arrow />
           </Link>
         </div>
 

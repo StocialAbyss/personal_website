@@ -2,7 +2,7 @@ export type Mode = "work" | "lens";
 
 export const MODES: Mode[] = ["work", "lens"];
 
-export const MODE_LABEL: Record<Mode, string> = { work: "Work", lens: "Lens" };
+export const MODE_LABEL: Record<Mode, string> = { work: "Work", lens: "Play" };
 
 /** Where each mode's home page lives. */
 export const MODE_HOME: Record<Mode, string> = { work: "/", lens: "/lens" };

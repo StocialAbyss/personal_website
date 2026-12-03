@@ -88,9 +88,9 @@ export default function ModeToggle() {
         <div
           id="lens-hint"
           role="status"
-          className="hint-in absolute right-0 top-full mt-3 flex w-max max-w-[min(17rem,calc(100vw-2rem))] items-start gap-3 rounded-2xl bg-fg py-3 pl-4 pr-3 text-sm leading-snug text-canvas shadow-[0_10px_30px_rgba(0,0,0,.18)]"
+          className="hint-in absolute inset-x-0 top-full mx-auto mt-3 flex w-max max-w-[min(17rem,calc(100vw-2rem))] items-start gap-3 rounded-2xl bg-fg py-3 pl-4 pr-3 text-sm leading-snug text-canvas shadow-[0_10px_30px_rgba(0,0,0,.18)]"
         >
-          <span>Switch to Lens to see my photography</span>
+          <span>Switch to Play to see my photography</span>
           <button
             type="button"
             onClick={() => setHint(false)}
