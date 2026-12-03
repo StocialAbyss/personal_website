@@ -181,14 +181,31 @@ a:hover .arrow { transform: translate(3px, -3px); }
 .lightbox-photo { animation: photo-in .32s cubic-bezier(.16, 1, .3, 1) both; }
 @keyframes photo-in { from { opacity: 0; filter: blur(6px); } }
 
-/* Mode switch: the new mode opens like an aperture from the toggle. */
+/* Mode switch: the page flips over like a card. The old mode turns away
+   edge-on, then the new one turns in from the other side. Going to Play turns
+   left; going back to Work turns right. The toggle stays put on top. */
+.site-nav { view-transition-name: site-nav; }
+::view-transition { background: #0b0b0a; }
 ::view-transition-old(root),
-::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: aperture-open 380ms cubic-bezier(.16, 1, .3, 1) both; }
-@keyframes aperture-open {
-  from { clip-path: circle(0px at var(--aperture-x, 50%) var(--aperture-y, 0%)); }
-  to { clip-path: circle(150vmax at var(--aperture-x, 50%) var(--aperture-y, 0%)); }
+::view-transition-new(root) { mix-blend-mode: normal; backface-visibility: hidden; transform-origin: 50% 50%; }
+html[data-mode-switch^="flip"]::view-transition-old(root) { animation: flip-out 360ms cubic-bezier(.55, 0, .9, .45) both; }
+html[data-mode-switch^="flip"]::view-transition-new(root) { animation: flip-in 460ms cubic-bezier(.1, .55, .25, 1) 340ms both; }
+html[data-mode-switch="flip-right"]::view-transition-old(root),
+html[data-mode-switch="flip-right"]::view-transition-new(root) { --flip-dir: -1; }
+@keyframes flip-out {
+  from { transform: perspective(1800px) rotateY(0deg) scale(1); filter: brightness(1); }
+  to { transform: perspective(1800px) rotateY(calc(var(--flip-dir, 1) * -90deg)) scale(.9); filter: brightness(.55); }
 }
+@keyframes flip-in {
+  from { transform: perspective(1800px) rotateY(calc(var(--flip-dir, 1) * 90deg)) scale(.9); filter: brightness(.55); }
+  to { transform: perspective(1800px) rotateY(0deg) scale(1); filter: brightness(1); }
+}
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+/* The toggle cross-fades in place while the page turns under it. */
+::view-transition-group(site-nav) { animation-duration: 800ms; z-index: 1; }
+::view-transition-old(site-nav),
+::view-transition-new(site-nav) { animation-duration: 800ms; }
 
 .hint-in { animation: hint-in .45s cubic-bezier(.16, 1, .3, 1) both; }
 @keyframes hint-in { from { opacity: 0; transform: translateY(-6px); } }
@@ -200,6 +217,9 @@ a:hover .arrow { transform: translate(3px, -3px); }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  /* Reduced motion: no flip, just a short cross-fade between the modes. */
+  html[data-mode-switch="fade"]::view-transition-old(root) { animation: vt-fade-out 220ms ease both !important; }
+  html[data-mode-switch="fade"]::view-transition-new(root) { animation: vt-fade-in 220ms ease both !important; }
   .avatar-float, .avatar-shadow { animation: none !important; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

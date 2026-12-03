@@ -1,9 +1,11 @@
-// Wraps a mode switch in a View Transition so the new mode opens like an
-// aperture from the toggle. Falls back to an instant switch when the browser
-// lacks View Transitions or the visitor prefers reduced motion.
+// Wraps a mode switch in a View Transition so the page flips over like a card:
+// Work turns away and Play turns in (and back the other way). With reduced
+// motion on, the modes cross-fade instead. Browsers without View Transitions
+// switch instantly.
 
+type ViewTransition = { finished: Promise<void> };
 type ViewTransitionDocument = Document & {
-  startViewTransition?: (update: () => Promise<void> | void) => unknown;
+  startViewTransition?: (update: () => Promise<void> | void) => ViewTransition;
 };
 
 let pending: (() => void) | null = null;
@@ -17,22 +19,19 @@ export function finishModeTransition() {
   }
 }
 
-export function runModeTransition(navigate: () => void, origin?: { x: number; y: number }) {
+/** `to` is the mode being switched to; it sets which way the page flips. */
+export function runModeTransition(navigate: () => void, to: "work" | "lens") {
   const doc = document as ViewTransitionDocument;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (!doc.startViewTransition || reduceMotion) {
+  if (!doc.startViewTransition) {
     navigate();
     return;
   }
 
-  if (origin) {
-    const root = document.documentElement;
-    root.style.setProperty("--aperture-x", `${Math.round(origin.x)}px`);
-    root.style.setProperty("--aperture-y", `${Math.round(origin.y)}px`);
-  }
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  root.dataset.modeSwitch = reduceMotion ? "fade" : to === "lens" ? "flip-left" : "flip-right";
 
-  doc.startViewTransition(
+  const transition = doc.startViewTransition(
     () =>
       new Promise<void>((resolve) => {
         finishModeTransition();
@@ -44,4 +43,7 @@ export function runModeTransition(navigate: () => void, origin?: { x: number; y:
         navigate();
       }),
   );
+  transition.finished.finally(() => {
+    delete root.dataset.modeSwitch;
+  });
 }

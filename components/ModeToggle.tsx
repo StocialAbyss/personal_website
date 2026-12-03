@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { HINT_STORAGE_KEY, MODES, MODE_HOME, MODE_LABEL, modeFromPath, type Mode } from "@/lib/mode";
 import { runModeTransition } from "@/lib/modeTransition";
@@ -47,14 +47,10 @@ export default function ModeToggle() {
     return () => window.clearTimeout(timer);
   }, [hint]);
 
-  function switchTo(next: Mode, event: MouseEvent<HTMLButtonElement>) {
+  function switchTo(next: Mode) {
     setHint(false);
     if (next === mode) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    runModeTransition(() => router.push(MODE_HOME[next]), {
-      x: rect.left + rect.width / 2,
-      y: rect.top + rect.height / 2,
-    });
+    runModeTransition(() => router.push(MODE_HOME[next]), next);
   }
 
   return (
@@ -73,7 +69,7 @@ export default function ModeToggle() {
               type="button"
               aria-pressed={active}
               aria-describedby={m === "lens" && hint ? "lens-hint" : undefined}
-              onClick={(event) => switchTo(m, event)}
+              onClick={() => switchTo(m)}
               className={`relative z-10 h-9 rounded-full px-4 text-sm font-semibold transition-colors duration-300 ${
                 active ? "text-canvas" : "text-fg hover:opacity-70"
               }`}
