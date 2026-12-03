@@ -164,8 +164,6 @@ a:hover .arrow { transform: translate(3px, -3px); }
 .avatar-shadow { animation: avatar-shadow 6s ease-in-out infinite; }
 @keyframes avatar-float { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-14px) rotate(1.5deg); } }
 @keyframes avatar-shadow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.82); opacity: .6; } }
-.scroll-cue { animation: scroll-cue 2.2s ease-in-out infinite; }
-@keyframes scroll-cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 @keyframes reveal { from { opacity: 0; transform: translateY(20px); } }
 
 /* Lens display type */
@@ -202,6 +200,6 @@ a:hover .arrow { transform: translate(3px, -3px); }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  .avatar-float, .avatar-shadow, .scroll-cue { animation: none !important; }
+  .avatar-float, .avatar-shadow { animation: none !important; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
