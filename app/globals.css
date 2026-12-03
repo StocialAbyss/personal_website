@@ -322,3 +322,10 @@ a:hover .arrow { transform: translate(3px, -3px); }
 @media (prefers-reduced-motion: reduce) {
   .scroll-anim .cs-row .cs-frame { transition: opacity .5s ease !important; transition-delay: calc(var(--i, 0) * 60ms) !important; transform: none !important; }
 }
+/* Continue button pulse when someone tries to scroll the Play intro. */
+.vf-nudge { animation: vf-nudge .7s cubic-bezier(.16, 1, .3, 1) both !important; }
+@keyframes vf-nudge { 0% { transform: none; } 25% { transform: scale(1.08); background: rgba(236, 235, 230, .3); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .vf-nudge { animation: vf-nudge-fade .7s ease both !important; }
+  @keyframes vf-nudge-fade { 25% { background: rgba(236, 235, 230, .35); } }
+}

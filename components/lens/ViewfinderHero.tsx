@@ -12,7 +12,19 @@ const BLINK = 260; // ms the shutter is closed
 // electronic viewfinder. Every few seconds the focus box locks, the shutter
 // blinks and the next photo comes up with its real settings in the readout.
 // With reduced motion on, photos cross-fade instead of blinking.
-export default function ViewfinderHero({ shots, active = true }: { shots: PlayHeroShot[]; active?: boolean }) {
+export default function ViewfinderHero({
+  shots,
+  active = true,
+  onContinue,
+  nudge = 0,
+}: {
+  shots: PlayHeroShot[];
+  active?: boolean;
+  /** Shows the "Click to continue" button. */
+  onContinue?: () => void;
+  /** Bump to pulse the continue button. */
+  nudge?: number;
+}) {
   const [index, setIndex] = useState(0);
   const [blink, setBlink] = useState(false);
   const [locking, setLocking] = useState(false);
@@ -126,13 +138,21 @@ export default function ViewfinderHero({ shots, active = true }: { shots: PlayHe
               <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
             </svg>
           </a>
-          <a
-            href="#collections"
-            className="reveal mono ml-5 inline-block align-middle text-xs tracking-[.12em] text-[#ecebe6]/80 underline decoration-white/30 underline-offset-4 hover:text-[#ecebe6] hover:decoration-current"
-            style={{ animationDelay: "300ms" }}
-          >
-            COLLECTIONS ↓
-          </a>
+          {onContinue && (
+            <button
+              type="button"
+              onClick={onContinue}
+              // Remounting on each nudge replays the pulse when someone tries to scroll.
+              key={nudge}
+              className={`reveal mono ml-4 inline-flex h-11 items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 align-middle text-xs tracking-[.12em] backdrop-blur-sm transition-colors hover:bg-[#ecebe6] hover:text-black ${nudge ? "vf-nudge" : ""}`}
+              style={{ animationDelay: nudge ? "0ms" : "300ms" }}
+            >
+              CLICK TO CONTINUE
+              <svg aria-hidden width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path d="M2 6h8M7 3l3 3-3 3" />
+              </svg>
+            </button>
+          )}
 
           {/* Readout bar */}
           <div className="mono mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/20 pt-4 text-[11px] tracking-[.12em] md:text-xs">

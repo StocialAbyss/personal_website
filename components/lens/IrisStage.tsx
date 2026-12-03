@@ -1,98 +1,140 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import ViewfinderHero from "@/components/lens/ViewfinderHero";
 import type { PlayHeroShot } from "@/content/play-hero";
 
-// The Play hero sits in a tall scroll stage. As you scroll, it stays pinned
-// and closes through a six-bladed aperture centred on the viewfinder's focus
-// box, revealing a "Collections" title card behind it. Progress comes from
-// scroll position, so it moves only as fast as the visitor scrolls. With
-// reduced motion on, the iris still follows the scroll but doesn't twist.
+// The Play hero is an intro you click through. While it's up, the page can't
+// scroll; trying to only pulses the "Click to continue" button. Clicking
+// closes the hero through a six-bladed aperture centred on the viewfinder's
+// focus box, revealing the "Collections" title card, and then scrolling comes
+// back. Arriving at /lens#collections skips the intro.
 
 const FOCUS_Y = 0.42; // matches .vf-focus top in globals.css
-const CLOSED_AT = 0.78; // fraction of the stage where the iris is fully shut
+const DURATION = 1100; // ms for the iris to close
 const TWIST = 40; // degrees the blades turn while closing
 
+type Phase = "intro" | "closing" | "open";
+
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
-const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+function irisPolygon(t: number, twistOn: boolean) {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const cx = w / 2;
+  const cy = h * FOCUS_Y;
+  // Start just big enough to cover the farthest corner.
+  const reach = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy)) / Math.cos(Math.PI / 6);
+  const r = reach * 1.02 * (1 - t);
+  const twist = twistOn ? TWIST * t : 0;
+  const pts = Array.from({ length: 6 }, (_, k) => {
+    const a = ((k * 60 + 30 + twist) * Math.PI) / 180;
+    return `${(cx + r * Math.cos(a)).toFixed(1)}px ${(cy + r * Math.sin(a)).toFixed(1)}px`;
+  });
+  return `polygon(${pts.join(",")})`;
+}
 
 export default function IrisStage({ shots, subtitle }: { shots: PlayHeroShot[]; subtitle: string }) {
-  const stage = useRef<HTMLDivElement>(null);
   const front = useRef<HTMLDivElement>(null);
   const back = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(true);
+  const title = useRef<HTMLHeadingElement>(null);
+  const [phase, setPhase] = useState<Phase>("intro");
+  const [nudge, setNudge] = useState(0);
 
+  // Linked straight to the collections: no intro.
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-
-    const update = () => {
-      const el = stage.current;
-      if (!el || !front.current || !back.current) return;
-      const travel = el.offsetHeight - window.innerHeight;
-      const p = travel > 0 ? clamp(-el.getBoundingClientRect().top / travel) : 0;
-
-      // Iris: a hexagon whose radius shrinks to nothing as p reaches CLOSED_AT.
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      const t = easeInOut(clamp(p / CLOSED_AT));
-      if (t <= 0) {
-        front.current.style.clipPath = "none";
-      } else {
-        const cx = w / 2;
-        const cy = h * FOCUS_Y;
-        // Start just big enough to cover the farthest corner, so the blades
-        // show from the first bit of scroll.
-        const reach = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy)) / Math.cos(Math.PI / 6);
-        const r = reach * 1.02 * (1 - t);
-        const twist = reduced.matches ? 0 : TWIST * t;
-        const pts = Array.from({ length: 6 }, (_, k) => {
-          const a = ((k * 60 + 30 + twist) * Math.PI) / 180;
-          return `${(cx + r * Math.cos(a)).toFixed(1)}px ${(cy + r * Math.sin(a)).toFixed(1)}px`;
-        });
-        front.current.style.clipPath = `polygon(${pts.join(",")})`;
-      }
-      front.current.style.visibility = t >= 1 ? "hidden" : "visible";
-
-      // Title card fades up over the second half.
-      const o = clamp((p - 0.4) / 0.4);
-      back.current.style.opacity = String(o);
-      back.current.style.transform = reduced.matches ? "none" : `translateY(${((1 - o) * 28).toFixed(1)}px)`;
-
-      setActive(p < 0.3);
-    };
-
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
+    if (window.location.hash === "#collections") {
+      setPhase("open");
+      // Scroll once the lock has come off.
+      window.setTimeout(() => document.getElementById("collections")?.scrollIntoView(), 60);
+    } else window.scrollTo(0, 0);
   }, []);
 
+  // Lock scrolling while the intro is up; attempts pulse the button.
+  useEffect(() => {
+    if (phase === "open") return;
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
+    let last = 0;
+    const poke = () => {
+      const now = Date.now();
+      if (now - last > 900) {
+        last = now;
+        setNudge((n) => n + 1);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (["ArrowDown", "PageDown", "End", " "].includes(e.key) && !(e.target as HTMLElement).closest("button, a")) poke();
+    };
+    // iOS Safari ignores overflow: hidden for touch scrolling, so block it too.
+    const onTouch = (e: TouchEvent) => {
+      e.preventDefault();
+      poke();
+    };
+    window.addEventListener("wheel", poke, { passive: true });
+    window.addEventListener("touchmove", onTouch, { passive: false });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      root.style.overflow = prev;
+      window.removeEventListener("wheel", poke);
+      window.removeEventListener("touchmove", onTouch);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [phase]);
+
+  const onContinue = useCallback(() => {
+    if (phase !== "intro") return;
+    setPhase("closing");
+    const twistOn = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const start = performance.now();
+    const step = (now: number) => {
+      const p = clamp((now - start) / DURATION);
+      const t = easeInOut(p);
+      if (front.current) front.current.style.clipPath = irisPolygon(t, twistOn);
+      if (back.current) {
+        const o = clamp((p - 0.45) / 0.55);
+        back.current.style.opacity = String(o);
+        back.current.style.transform = twistOn ? `translateY(${((1 - o) * 24).toFixed(1)}px)` : "none";
+      }
+      if (p < 1) requestAnimationFrame(step);
+      else {
+        setPhase("open");
+        title.current?.focus({ preventScroll: true });
+      }
+    };
+    requestAnimationFrame(step);
+  }, [phase]);
+
   return (
-    <div ref={stage} className="relative h-[230svh]">
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
-        {/* Behind the iris */}
-        <div ref={back} className="absolute inset-0 grid place-items-center px-6 text-center" style={{ opacity: 0 }}>
-          <div>
-            <p className="mono text-xs tracking-[.14em] text-fg-muted">CONTACT SHEETS</p>
-            <h2 className="lens-display mt-5">Collections</h2>
-            <p className="mono mt-6 text-xs tracking-[.08em] text-fg-muted md:text-sm">{subtitle}</p>
-          </div>
-        </div>
-        {/* The hero, masked by the iris */}
-        <div ref={front} className="absolute inset-0">
-          <ViewfinderHero shots={shots} active={active} />
+    <div className="relative h-[100svh] overflow-hidden">
+      {/* Behind the iris; stays as the top of the page once it's open. */}
+      <div
+        ref={back}
+        className="absolute inset-0 grid place-items-center px-6 text-center"
+        style={phase === "open" ? undefined : { opacity: 0 }}
+      >
+        <div>
+          <p className="mono text-xs tracking-[.14em] text-fg-muted">CONTACT SHEETS</p>
+          <h2 ref={title} tabIndex={-1} className="lens-display mt-5 outline-none">
+            Collections
+          </h2>
+          <p className="mono mt-6 text-xs tracking-[.08em] text-fg-muted md:text-sm">{subtitle}</p>
+          {phase === "open" && (
+            <a href="#collections" className="reveal mono mt-12 inline-block text-xs tracking-[.14em] text-fg-muted hover:text-fg">
+              SCROLL ↓
+            </a>
+          )}
         </div>
       </div>
+
+      {/* The hero, closed by the iris on Continue */}
+      {phase !== "open" && (
+        <div ref={front} className="absolute inset-0">
+          <ViewfinderHero shots={shots} active={phase === "intro"} onContinue={onContinue} nudge={nudge} />
+        </div>
+      )}
     </div>
   );
 }
