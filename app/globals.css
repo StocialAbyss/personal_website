@@ -227,6 +227,7 @@ a:hover .arrow { transform: translate(3px, -3px); }
   .period-pop-right { left: 0; }
   .period-pop-left { right: 0; }
   .period-pop-card {
+    position: relative; /* keeps screen-reader-only labels inside the scroll box */
     max-height: min(70vh, 640px);
     overflow-y: auto;
     border: 1px solid var(--line);
@@ -255,4 +256,5 @@ a:hover .arrow { transform: translate(3px, -3px); }
 .scroll-anim [data-scroll="above"] { opacity: 0; transform: translateY(-40px); }
 @media (prefers-reduced-motion: reduce) {
   .scroll-anim [data-scroll] { transition: opacity .5s ease !important; transform: none !important; }
+  .period-pop { transition: opacity .2s ease !important; transform: none !important; }
 }

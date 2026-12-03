@@ -37,7 +37,7 @@ function ProjectCard({ project }: { project: Project }) {
 
 // ---- One period ------------------------------------------------------------
 
-// Education sits right of the centre line; work, service and side projects left.
+// Education sits right of the centre line; work, service and side projects on the left.
 const isEducation = (period: TimelineEntry) => period.kind === "study";
 
 function PeriodItem({ period }: { period: TimelineEntry }) {
