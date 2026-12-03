@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Project } from "@/content/projects";
 import { KIND_LABEL, formatRange, timeline, type PeriodKind, type TimelineEntry } from "@/content/timeline";
 
@@ -8,29 +9,41 @@ const KIND_COLOR: Record<PeriodKind, string> = {
   side: "bg-[#b7791f]",
 };
 
-// ---- Project cards inside a period ---------------------------------------
+/** Raw kind colours, for the popup's accent edge. */
+const KIND_HEX: Record<PeriodKind, string> = {
+  study: "#1f4fe0",
+  work: "#0f8b7a",
+  service: "#6b7280",
+  side: "#b7791f",
+};
 
-function ProjectCard({ project }: { project: Project }) {
+// ---- Projects inside a popup: a divided list, not cards in a card ----------
+
+function ProjectRow({ project }: { project: Project }) {
   return (
-    <li className="flex flex-col rounded-xl border border-line bg-surface p-4">
-      <h4 className="font-semibold tracking-[-.01em]">{project.title}</h4>
-      <p className="mt-0.5 text-sm text-fg-muted">{project.context}</p>
-      <p className="mt-2 text-[15px] leading-relaxed">{project.outcome}</p>
-      <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Tech stack">
-        {project.stack.map((item) => (
-          <li key={item} className="pill">{item}</li>
-        ))}
-      </ul>
-      <div className="mt-auto pt-4 text-sm font-medium">
+    <li className="pop-row py-4 first:pt-0 last:pb-0">
+      <div className="flex items-baseline justify-between gap-4">
+        <h4 className="font-semibold tracking-[-.01em]">{project.title}</h4>
         {project.links.repo ? (
-          <a href={project.links.repo} target="_blank" rel="noreferrer" className="underline-offset-4 hover:text-accent hover:underline transition-colors">
+          <a
+            href={project.links.repo}
+            target="_blank"
+            rel="noreferrer"
+            className="mono shrink-0 rounded-full border border-line px-2.5 py-0.5 text-xs transition-colors hover:border-fg hover:bg-fg hover:text-canvas"
+          >
             GitHub
             <span className="sr-only"> repository for {project.title}</span>
           </a>
         ) : (
-          <span className="text-fg-muted">Company code, not public</span>
+          <span className="mono shrink-0 text-xs text-fg-muted">Private</span>
         )}
       </div>
+      <p className="mt-0.5 text-sm text-fg-muted">{project.context}</p>
+      <p className="mt-2 text-[15px] leading-relaxed">{project.outcome}</p>
+      <p className="mono mt-2.5 text-xs leading-relaxed text-fg-muted">
+        <span className="sr-only">Built with </span>
+        {project.stack.join(" · ")}
+      </p>
     </li>
   );
 }
@@ -86,17 +99,24 @@ function PeriodItem({ period }: { period: TimelineEntry }) {
             </button>
           )}
           <div className={`period-pop ${right ? "period-pop-right" : "period-pop-left"}`}>
-            <div className="period-pop-card">
-              {period.detail && <p className="max-w-[60ch] leading-relaxed">{period.detail}</p>}
+            <span aria-hidden className="period-pop-caret" />
+            <div
+              className="period-pop-card"
+              style={{ "--kind": KIND_HEX[period.kind] } as CSSProperties}
+            >
+              {period.detail && <p className="leading-relaxed">{period.detail}</p>}
               {projects.length > 0 && (
-                <ul
-                  className={`grid grid-cols-1 gap-3 ${period.detail ? "mt-4" : ""} ${projects.length > 1 ? "md:grid-cols-2" : ""}`}
-                  aria-label={`Projects during ${period.title}`}
-                >
-                  {projects.map((project) => (
-                    <ProjectCard key={project.slug} project={project} />
-                  ))}
-                </ul>
+                <>
+                  <p className={`mono flex items-center ${period.detail ? "mt-5" : ""} gap-3 text-[11px] uppercase tracking-[.1em] text-fg-muted`}>
+                    Projects
+                    <span aria-hidden className="h-px flex-1 bg-line" />
+                  </p>
+                  <ul className="mt-4 divide-y divide-line" aria-label={`Projects during ${period.title}`}>
+                    {projects.map((project) => (
+                      <ProjectRow key={project.slug} project={project} />
+                    ))}
+                  </ul>
+                </>
               )}
             </div>
           </div>
