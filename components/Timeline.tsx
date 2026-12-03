@@ -64,6 +64,8 @@ function PeriodItem({ period }: { period: TimelineEntry }) {
       />
       <span aria-hidden className={`absolute top-[11px] hidden h-px w-7 bg-line md:block ${right ? "left-3" : "right-3"}`} />
 
+      {/* Header; the popup hangs off its bottom edge. */}
+      <div className="relative">
       <p className="mono text-sm">
         {formatRange(period.start, period.end)}
         <span className="text-fg-muted"> · {KIND_LABEL[period.kind]}</span>
@@ -80,14 +82,12 @@ function PeriodItem({ period }: { period: TimelineEntry }) {
               <path d="M2 3.5 5 6.5 8 3.5" />
             </svg>
           </button>
-          <div className="period-more">
-            <div>
-              {period.detail && (
-                <p className={`mt-4 max-w-[60ch] leading-relaxed ${right ? "" : "md:ml-auto"}`}>{period.detail}</p>
-              )}
+          <div className={`period-pop ${right ? "period-pop-right" : "period-pop-left"}`}>
+            <div className="period-pop-card">
+              {period.detail && <p className="max-w-[60ch] leading-relaxed">{period.detail}</p>}
               {projects.length > 0 && (
                 <ul
-                  className={`mt-5 grid grid-cols-1 gap-3 text-left ${projects.length > 1 ? "xl:grid-cols-2" : ""}`}
+                  className={`grid grid-cols-1 gap-3 ${period.detail ? "mt-4" : ""} ${projects.length > 1 ? "md:grid-cols-2" : ""}`}
                   aria-label={`Projects during ${period.title}`}
                 >
                   {projects.map((project) => (
@@ -99,6 +99,7 @@ function PeriodItem({ period }: { period: TimelineEntry }) {
           </div>
         </>
       )}
+      </div>
     </li>
   );
 }

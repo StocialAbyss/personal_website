@@ -204,21 +204,44 @@ a:hover .arrow { transform: translate(3px, -3px); }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-/* Timeline: on desktop with a mouse, each period shows its details and
-   projects only while hovered or focused. Touch screens and phones always
-   show everything, since there is no hover there. */
-.period-more { display: grid; grid-template-rows: 1fr; }
-.period-more > div { min-height: 0; overflow: hidden; }
+/* Timeline: on desktop with a mouse, each period's details and projects open
+   in a popup while the entry is hovered or its hint is focused. Phones and
+   touch screens have no hover, so there everything is shown inline. */
+.period-pop { margin-top: 1.25rem; text-align: left; }
 .period-hint { display: none; }
 @media (hover: hover) and (min-width: 768px) {
-  .period-more {
-    grid-template-rows: 0fr;
-    opacity: 0;
-    transition: grid-template-rows .4s cubic-bezier(.16, 1, .3, 1), opacity .3s ease;
-  }
-  .period:hover .period-more,
-  .period:focus-within .period-more { grid-template-rows: 1fr; opacity: 1; }
   .period-hint { display: inline-flex; }
+  .period-pop {
+    position: absolute;
+    top: 100%;
+    z-index: 30;
+    margin: 0;
+    padding-top: .75rem; /* transparent bridge so the pointer can move onto the popup */
+    width: min(40rem, calc(50vw - 5rem));
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity .2s ease, transform .25s cubic-bezier(.16, 1, .3, 1), visibility 0s linear .25s;
+  }
+  .period-pop-right { left: 0; }
+  .period-pop-left { right: 0; }
+  .period-pop-card {
+    max-height: min(70vh, 640px);
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--canvas);
+    padding: 1.25rem;
+    box-shadow: 0 24px 60px rgba(13, 17, 23, .18), 0 2px 8px rgba(13, 17, 23, .06);
+  }
+  .period:hover .period-pop,
+  .period:focus-within .period-pop {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity .2s ease, transform .25s cubic-bezier(.16, 1, .3, 1), visibility 0s;
+  }
+  .period:hover, .period:focus-within { z-index: 20; }
   .period-chevron { transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
   .period:hover .period-chevron,
   .period:focus-within .period-chevron { transform: rotate(180deg); }
