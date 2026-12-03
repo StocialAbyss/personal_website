@@ -190,8 +190,8 @@ a:hover .arrow { transform: translate(3px, -3px); }
 ::view-transition-new(root) { mix-blend-mode: normal; backface-visibility: hidden; transform-origin: 50% 50%; }
 html[data-mode-switch^="flip"]::view-transition-old(root) { animation: flip-out 360ms cubic-bezier(.55, 0, .9, .45) both; }
 html[data-mode-switch^="flip"]::view-transition-new(root) { animation: flip-in 460ms cubic-bezier(.1, .55, .25, 1) 340ms both; }
-html[data-mode-switch="flip-right"]::view-transition-old(root),
-html[data-mode-switch="flip-right"]::view-transition-new(root) { --flip-dir: -1; }
+html[data-mode-switch$="right"]::view-transition-old(root),
+html[data-mode-switch$="right"]::view-transition-new(root) { --flip-dir: -1; }
 @keyframes flip-out {
   from { transform: perspective(1800px) rotateY(0deg) scale(1); filter: brightness(1); }
   to { transform: perspective(1800px) rotateY(calc(var(--flip-dir, 1) * -90deg)) scale(.9); filter: brightness(.55); }
@@ -200,8 +200,15 @@ html[data-mode-switch="flip-right"]::view-transition-new(root) { --flip-dir: -1;
   from { transform: perspective(1800px) rotateY(calc(var(--flip-dir, 1) * 90deg)) scale(.9); filter: brightness(.55); }
   to { transform: perspective(1800px) rotateY(0deg) scale(1); filter: brightness(1); }
 }
-@keyframes vt-fade-out { to { opacity: 0; } }
-@keyframes vt-fade-in { from { opacity: 0; } }
+/* Reduced motion: the same idea, but only a slight tilt that cross-fades. */
+@keyframes soft-out {
+  from { transform: perspective(1800px) rotateY(0deg) scale(1); opacity: 1; }
+  to { transform: perspective(1800px) rotateY(calc(var(--flip-dir, 1) * -18deg)) scale(.96); opacity: 0; }
+}
+@keyframes soft-in {
+  from { transform: perspective(1800px) rotateY(calc(var(--flip-dir, 1) * 18deg)) scale(.96); opacity: 0; }
+  to { transform: perspective(1800px) rotateY(0deg) scale(1); opacity: 1; }
+}
 /* The toggle cross-fades in place while the page turns under it. */
 ::view-transition-group(site-nav) { animation-duration: 800ms; z-index: 1; }
 ::view-transition-old(site-nav),
@@ -217,9 +224,9 @@ html[data-mode-switch="flip-right"]::view-transition-new(root) { --flip-dir: -1;
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  /* Reduced motion: no flip, just a short cross-fade between the modes. */
-  html[data-mode-switch="fade"]::view-transition-old(root) { animation: vt-fade-out 220ms ease both !important; }
-  html[data-mode-switch="fade"]::view-transition-new(root) { animation: vt-fade-in 220ms ease both !important; }
+  /* Mode switch: the gentle flip (the reset above would otherwise skip it). */
+  html[data-mode-switch^="soft"]::view-transition-old(root) { animation: soft-out 220ms cubic-bezier(.4, 0, .9, .6) both !important; }
+  html[data-mode-switch^="soft"]::view-transition-new(root) { animation: soft-in 240ms cubic-bezier(.1, .6, .3, 1) 80ms both !important; }
   .avatar-float, .avatar-shadow { animation: none !important; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
