@@ -28,7 +28,6 @@ export default function ViewfinderHero({
   const [index, setIndex] = useState(0);
   const [blink, setBlink] = useState(false);
   const [locking, setLocking] = useState(false);
-  const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
@@ -40,7 +39,7 @@ export default function ViewfinderHero({
   }, []);
 
   useEffect(() => {
-    if (paused || !active) return;
+    if (!active) return;
     const timers: number[] = [];
     const tick = window.setInterval(() => {
       if (document.visibilityState !== "visible") return;
@@ -61,7 +60,7 @@ export default function ViewfinderHero({
       window.clearInterval(tick);
       timers.forEach(window.clearTimeout);
     };
-  }, [paused, active, reduced, shots.length]);
+  }, [active, reduced, shots.length]);
 
   const shot = shots[index];
   const pad = (n: number) => String(n).padStart(3, "0");
@@ -124,12 +123,13 @@ export default function ViewfinderHero({
           >
             Part-time learner, part-time <em>photographer</em>.
           </p>
+          <div className="mt-7 flex items-center gap-4">
           <a
             href="https://www.instagram.com/dryl.jpeg/"
             target="_blank"
             rel="noreferrer"
             aria-label="Instagram, @dryl.jpeg"
-            className="reveal mt-7 inline-grid h-11 w-11 place-items-center rounded-full border border-white/30 transition-colors hover:bg-[#ecebe6] hover:text-black"
+            className="reveal grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/30 transition-colors hover:bg-[#ecebe6] hover:text-black"
             style={{ animationDelay: "240ms" }}
           >
             <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -144,7 +144,7 @@ export default function ViewfinderHero({
               onClick={onContinue}
               // Remounting on each nudge replays the pulse when someone tries to scroll.
               key={nudge}
-              className={`reveal mono ml-4 inline-flex h-11 items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 align-middle text-xs tracking-[.12em] backdrop-blur-sm transition-colors hover:bg-[#ecebe6] hover:text-black ${nudge ? "vf-nudge" : ""}`}
+              className={`reveal mono inline-flex h-11 items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 text-xs tracking-[.12em] backdrop-blur-sm transition-colors hover:bg-[#ecebe6] hover:text-black ${nudge ? "vf-nudge" : ""}`}
               style={{ animationDelay: nudge ? "0ms" : "300ms" }}
             >
               CLICK TO CONTINUE
@@ -153,6 +153,7 @@ export default function ViewfinderHero({
               </svg>
             </button>
           )}
+          </div>
 
           {/* Readout bar */}
           <div className="mono mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/20 pt-4 text-[11px] tracking-[.12em] md:text-xs">
@@ -161,20 +162,9 @@ export default function ViewfinderHero({
               <span>{shot.aperture}</span>
               <span>ISO {shot.iso}</span>
             </p>
-            <div className="flex items-center gap-5">
-              <Link href={`/lens/${shot.collection}`} className="underline decoration-white/30 underline-offset-4 hover:decoration-current">
-                {shot.collectionTitle}
-              </Link>
-              <button
-                type="button"
-                onClick={() => setPaused((p) => !p)}
-                aria-pressed={paused}
-                className="rounded border border-white/30 px-2 py-0.5 hover:bg-white/10"
-              >
-                {paused ? "Play" : "Pause"}
-                <span className="sr-only"> photo slideshow</span>
-              </button>
-            </div>
+            <Link href={`/lens/${shot.collection}`} className="underline decoration-white/30 underline-offset-4 hover:decoration-current">
+              {shot.collectionTitle}
+            </Link>
           </div>
         </div>
       </div>
