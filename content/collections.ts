@@ -18,7 +18,11 @@ export type LensPhoto = {
   alt: string;
   /** Optional line shown under the photo in the lightbox. */
   caption?: string;
+  /** Real camera settings, read from the original by scripts/export-lens.mjs. */
+  settings?: CameraSettings;
 };
+
+export type CameraSettings = { camera: string; shutter: string; aperture: string; iso: number | null };
 
 export type Collection = {
   slug: string;
@@ -185,7 +189,7 @@ const entries: CollectionEntry[] = [
   },
 ];
 
-type Exported = { src: string; width: number; height: number; blurDataURL: string };
+type Exported = { src: string; width: number; height: number; blurDataURL: string; settings?: CameraSettings };
 const exported = lensPhotos as Record<string, Record<string, Exported>>;
 
 function photo(slug: string, entry: PhotoEntry): LensPhoto {

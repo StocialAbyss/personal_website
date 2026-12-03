@@ -8,6 +8,8 @@ import { collectionMeta, collections, formatMonth, getCollection } from "@/conte
 
 export const dynamicParams = false;
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
 export function generateStaticParams() {
   return collections.map((c) => ({ trip: c.slug }));
 }
@@ -17,7 +19,7 @@ type Props = { params: Promise<{ trip: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCollection((await params).trip);
   if (!c) return {};
-  const title = `${c.title}, ${formatMonth(c.date)} — Lens`;
+  const title = `${c.title}, ${formatMonth(c.date)} — Play`;
   return {
     title,
     description: c.intro,
@@ -41,6 +43,9 @@ export default async function CollectionPage({ params }: Props) {
 
         <header className="mt-6 grid gap-4 border-b border-line pb-8 md:mt-14 md:grid-cols-[1fr_1fr] md:items-end md:gap-16 md:pb-16">
           <div>
+            <p className="mono mb-4 text-xs tracking-[.14em] text-fg-muted tabular-nums md:mb-6">
+              {pad(i + 1)} / {pad(collections.length)}
+            </p>
             <h1 className="lens-display">{c.title}</h1>
             <p className="mt-3 text-fg-muted tabular-nums md:mt-4">
               {collectionMeta(c)} · {c.photos.length} photos
@@ -56,7 +61,9 @@ export default async function CollectionPage({ params }: Props) {
         {next.slug !== c.slug && (
           <Link href={`/lens/${next.slug}`} className="group mt-20 mb-8 flex items-center justify-between gap-6 border-t border-line pt-10 md:mt-28">
             <div>
-              <p className="text-sm font-semibold text-fg-muted">Next collection</p>
+              <p className="text-sm font-semibold text-fg-muted">
+                Next collection <span className="mono ml-2 text-xs font-normal tracking-[.14em] tabular-nums">{pad(collections.indexOf(next) + 1)}</span>
+              </p>
               <p className="lens-title mt-2">{next.title}</p>
               <p className="mt-1 text-sm text-fg-muted tabular-nums">{collectionMeta(next)}</p>
             </div>

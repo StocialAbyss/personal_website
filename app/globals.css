@@ -273,6 +273,16 @@ a:hover .arrow { transform: translate(3px, -3px); }
   .period:hover .pop-row:nth-child(4), .period:focus-within .pop-row:nth-child(4) { transition-delay: .12s; }
   .period:hover .pop-row:nth-child(5), .period:focus-within .pop-row:nth-child(5) { transition-delay: .16s; }
   .period:hover, .period:focus-within { z-index: 20; }
+  /* Every entry answers the pointer: its dot swells and its title takes the accent. */
+  .period-dot { transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+  .period-title { transition: color .2s ease; }
+  .period:hover .period-dot, .period:focus-within .period-dot { transform: scale(1.55); }
+  .period:hover .period-title, .period:focus-within .period-title { color: var(--accent); }
+  /* No room below: open upward (components/PopupFlip.tsx sets data-flip). */
+  .period[data-flip] .period-pop { top: auto; bottom: 100%; padding-top: 0; padding-bottom: 14px; transform-origin: bottom left; transform: translateY(-8px) scale(.98); }
+  .period[data-flip] .period-pop-left { transform-origin: bottom right; }
+  .period[data-flip] .period-pop-caret { top: auto; bottom: 9px; transform: rotate(225deg); }
+  .period[data-flip]:hover .period-pop, .period[data-flip]:focus-within .period-pop { transform: none; }
   .period:hover .period-hint,
   .period:focus-within .period-hint { color: var(--fg); }
 }

@@ -157,8 +157,18 @@ export default function Gallery({ photos, title }: { photos: LensPhoto[]; title:
                   className="lightbox-photo object-contain"
                 />
               </div>
-              {current.caption ? (
-                <figcaption className="px-6 py-4 text-center text-sm leading-relaxed text-[#ecebe6]/70">{current.caption}</figcaption>
+              {current.caption || current.settings ? (
+                <figcaption className="px-6 pb-4 pt-3 text-center md:pb-5">
+                  {current.caption && <p className="text-sm leading-relaxed text-[#ecebe6]/70">{current.caption}</p>}
+                  {current.settings && (
+                    <p className={`mono flex flex-wrap justify-center gap-x-5 gap-y-1 text-[11px] tracking-[.12em] text-[#ecebe6]/55 tabular-nums ${current.caption ? "mt-2" : ""}`}>
+                      <span>{current.settings.camera}</span>
+                      <span>{current.settings.shutter}</span>
+                      <span>{current.settings.aperture}</span>
+                      {current.settings.iso != null && <span>ISO {current.settings.iso}</span>}
+                    </p>
+                  )}
+                </figcaption>
               ) : (
                 <div className="h-4 md:h-6" />
               )}

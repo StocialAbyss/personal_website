@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import PopupFlip from "@/components/PopupFlip";
 import type { Project } from "@/content/projects";
 import { KIND_LABEL, formatRange, timeline, type PeriodKind, type TimelineEntry } from "@/content/timeline";
 
@@ -70,7 +71,7 @@ function PeriodItem({ period }: { period: TimelineEntry }) {
       {/* Node on the line, with a short tick reaching toward the entry */}
       <span
         aria-hidden
-        className={`absolute left-0 top-1.5 h-[11px] w-[11px] rounded-full ring-4 ring-canvas ${KIND_COLOR[period.kind]} ${
+        className={`period-dot absolute left-0 top-1.5 h-[11px] w-[11px] rounded-full ring-4 ring-canvas ${KIND_COLOR[period.kind]} ${
           right ? "md:-left-[5.5px]" : "md:left-auto md:-right-[5.5px]"
         }`}
       />
@@ -82,7 +83,7 @@ function PeriodItem({ period }: { period: TimelineEntry }) {
         {formatRange(period.start, period.end)}
         <span className="text-fg-muted"> · {KIND_LABEL[period.kind]}</span>
       </p>
-      <h3 className="mt-2 text-xl font-semibold tracking-[-.015em] md:text-2xl">{period.title}</h3>
+      <h3 className="period-title mt-2 text-xl font-semibold tracking-[-.015em] md:text-2xl">{period.title}</h3>
       <p className="mt-1 text-fg-muted">{period.org}</p>
 
       {hasMore && (
@@ -148,6 +149,7 @@ export default function Timeline() {
             <PeriodItem key={period.id} period={period} />
           ))}
         </ol>
+        <PopupFlip />
 
       </div>
     </section>
