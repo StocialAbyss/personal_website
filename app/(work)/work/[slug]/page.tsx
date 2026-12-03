@@ -41,25 +41,25 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   return (
     <main className="pt-28 pb-24 md:pt-36">
       <article className="shell">
-        <Link href="/#projects" className="inline-flex items-center gap-2 text-sm font-bold text-ink/60 hover:text-blue transition-colors">
-          <Arrow dir="left" /> All projects
+        <Link href="/#timeline" className="inline-flex items-center gap-2 text-sm font-medium text-fg-muted hover:text-accent transition-colors">
+          <Arrow dir="left" /> Back to timeline
         </Link>
 
         <header className="mt-8 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">
           <div>
             <h1 className="section-title">{project.title}</h1>
-            <p className="mt-4 font-semibold text-ink/60">{project.context}</p>
+            <p className="mt-4 text-fg-muted">{project.context}</p>
           </div>
           <div>
-            <p className="text-lg leading-relaxed text-ink/75 md:text-xl">{project.outcome}</p>
+            <p className="text-lg leading-relaxed text-fg-muted md:text-xl">{project.outcome}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               {project.links.repo && (
-                <a href={project.links.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-bold text-white hover:bg-blue transition-colors">
+                <a href={project.links.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-fg px-5 py-3 font-medium text-canvas hover:bg-accent transition-colors">
                   View on GitHub <Arrow dir="up-right" />
                 </a>
               )}
               {project.links.live && (
-                <a href={project.links.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-ink/25 px-6 py-3.5 font-bold hover:bg-white transition-colors">
+                <a href={project.links.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-5 py-3 font-medium hover:border-fg transition-colors">
                   Live site <Arrow dir="up-right" />
                 </a>
               )}
@@ -68,7 +68,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         </header>
 
         {cover && (
-          <a href={cover.src} target="_blank" rel="noreferrer" className="mt-12 block cursor-zoom-in rounded-[28px] bg-ink p-4 md:p-8">
+          <a href={cover.src} target="_blank" rel="noreferrer" className="mt-12 block cursor-zoom-in rounded-2xl border border-line bg-surface p-4 md:p-8">
             <ProjectMedia image={cover} priority sizes="(max-width: 1180px) 92vw, 1100px" className="aspect-[16/9]" />
             <span className="sr-only">Open full size (opens in a new tab)</span>
           </a>
@@ -76,22 +76,22 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
         <div className="mt-16 grid gap-12 md:mt-20 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
           <section>
-            <h2 className="text-2xl font-extrabold tracking-[-.03em]">The problem</h2>
-            <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-ink/75">{project.problem}</p>
+            <h2 className="text-xl font-semibold tracking-[-.015em]">The problem</h2>
+            <p className="mt-4 max-w-[60ch] text-lg leading-relaxed text-fg-muted">{project.problem}</p>
 
-            <h2 className="mt-12 text-2xl font-extrabold tracking-[-.03em]">Stack</h2>
+            <h2 className="mt-12 text-xl font-semibold tracking-[-.015em]">Stack</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {project.stack.map((item) => (
-                <li key={item} className="pill bg-white">{item}</li>
+                <li key={item} className="pill bg-surface">{item}</li>
               ))}
             </ul>
           </section>
 
           <section>
-            <h2 className="text-2xl font-extrabold tracking-[-.03em]">What we built</h2>
-            <ul className="mt-4 border-t-2 border-ink">
+            <h2 className="text-xl font-semibold tracking-[-.015em]">What we built</h2>
+            <ul className="mt-4 border-t border-line">
               {project.built?.map((item) => (
-                <li key={item} className="max-w-[65ch] border-b border-ink/15 py-5 leading-relaxed text-ink/80">
+                <li key={item} className="max-w-[65ch] border-b border-line py-5 leading-relaxed text-fg">
                   {item}
                 </li>
               ))}
@@ -103,7 +103,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           <div className="mt-16 grid gap-6 md:mt-20 md:grid-cols-2">
             {more.map((image) => (
               <figure key={image.src} className={image.height > image.width ? "md:col-span-2" : undefined}>
-                <a href={image.src} target="_blank" rel="noreferrer" className="block cursor-zoom-in rounded-[22px] border border-ink/10 bg-white p-3 transition-colors hover:border-blue md:p-4">
+                <a href={image.src} target="_blank" rel="noreferrer" className="block cursor-zoom-in rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-fg/40 md:p-4">
                   <span className="sr-only">Open full size (opens in a new tab)</span>
                   <Image
                     src={image.src}
@@ -114,16 +114,16 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                     className="mx-auto h-auto max-h-[720px] w-auto rounded-lg"
                   />
                 </a>
-                <figcaption className="mt-3 text-sm leading-relaxed text-ink/60">{image.alt}</figcaption>
+                <figcaption className="mt-3 text-sm leading-relaxed text-fg-muted">{image.alt}</figcaption>
               </figure>
             ))}
           </div>
         )}
 
-        <nav aria-label="Next project" className="mt-20 border-t-2 border-ink pt-8">
+        <nav aria-label="Next project" className="mt-20 border-t border-line pt-8">
           <Link href={`/work/${next.slug}`} className="group flex flex-wrap items-baseline justify-between gap-4">
-            <span className="text-sm font-bold text-ink/60">Next project</span>
-            <span className="inline-flex items-center gap-3 text-3xl font-extrabold tracking-[-.04em] group-hover:text-blue transition-colors md:text-5xl">
+            <span className="text-sm font-medium text-fg-muted">Next project</span>
+            <span className="inline-flex items-center gap-3 text-3xl font-semibold tracking-[-.03em] group-hover:text-accent transition-colors md:text-5xl">
               {next.title} <Arrow />
             </span>
           </Link>

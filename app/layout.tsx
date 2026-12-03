@@ -30,7 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" data-mode="work" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: modeBootScript }} />
-        <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
       <body>
         <a href="#content" className="skip-link">

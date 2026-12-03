@@ -2,51 +2,56 @@ import Image from "next/image";
 import Link from "next/link";
 import Arrow from "@/components/Arrow";
 
+// Plain facts, each true today. Update when they change.
+const facts = [
+  { label: "Studying", value: "BSc Applied Computing (FinTech)", sub: "Singapore Institute of Technology, Year 2" },
+  { label: "Working", value: "Student Advisor", sub: "AIA" },
+  { label: "Focus", value: "Data and ML engineering", sub: "Quant and FinTech systems" },
+];
+
 export default function Hero() {
   return (
-    <section id="home" className="overflow-hidden pt-28 pb-16 md:pt-32 lg:flex lg:min-h-screen lg:items-center lg:pb-10">
-      <div className="shell w-full">
-        <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-[1fr_290px] lg:gap-16">
+    <section id="home" className="pt-28 pb-16 md:pt-36 md:pb-24">
+      <div className="shell">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_340px] lg:gap-20">
           <div className="reveal min-w-0">
-            <h1 className="display max-w-4xl">
-              I turn data into <span className="text-blue">decisions.</span>
-            </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-relaxed muted md:mt-8 md:text-xl">
-              Hey, I&apos;m Daryl, a FinTech undergraduate at SIT in Singapore. I build data and machine learning systems, most
-              recently{" "}
-              <Link href="/work/quant-kings" className="font-semibold text-fg underline decoration-blue decoration-2 underline-offset-4 hover:text-blue transition-colors">
+            <h1 className="display max-w-[14ch]">I turn data into decisions.</h1>
+            <p className="mt-7 max-w-[56ch] text-lg leading-relaxed text-fg-muted md:text-xl">
+              I&apos;m Daryl Lai, a FinTech undergraduate in Singapore building data pipelines, machine learning models and
+              the systems around them. Most recently:{" "}
+              <Link href="/work/quant-kings" className="font-medium text-fg underline decoration-accent decoration-2 underline-offset-4 hover:text-accent transition-colors">
                 a weekly downside-risk watchlist for 505 S&amp;P 500 stocks
-              </Link>{" "}
-              on AWS EMR.
+              </Link>
+              , built on AWS EMR.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-bold text-white hover:bg-blue transition-colors">
-                See my work <Arrow dir="down" />
+              <a href="#timeline" className="inline-flex items-center gap-2 rounded-lg bg-fg px-5 py-3 font-medium text-canvas hover:bg-accent transition-colors">
+                See my timeline <Arrow dir="down" />
               </a>
-              <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-ink/25 px-6 py-3.5 font-bold hover:bg-white transition-colors">
-                Say hello <Arrow dir="up-right" />
+              <a href="#contact" className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-5 py-3 font-medium hover:border-fg transition-colors">
+                Get in touch
               </a>
             </div>
           </div>
 
-          <div className="reveal relative justify-self-start lg:justify-self-end" style={{ animationDelay: "140ms" }}>
-            <div aria-hidden className="absolute -inset-4 rotate-6 rounded-[52%_48%_45%_55%] bg-lime md:-inset-5" />
-            <div className="relative h-[216px] w-[180px] overflow-hidden rounded-[48%_52%_46%_54%] border-2 border-ink md:h-[340px] md:w-[280px]">
-              <Image src="/portrait.jpg" alt="Daryl Lai" fill priority sizes="(max-width: 768px) 180px, 280px" className="object-cover object-top" />
+          <figure className="reveal relative mx-auto w-full max-w-[300px] lg:max-w-none" style={{ animationDelay: "120ms" }}>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-surface">
+              <Image src="/portrait.jpg" alt="Daryl Lai" fill priority sizes="(max-width: 1024px) 300px, 340px" className="object-cover object-top" />
             </div>
-            <div
-              aria-hidden
-              className="absolute -right-6 bottom-4 grid h-[72px] w-[72px] rotate-6 place-items-center rounded-full border-2 border-ink bg-blue text-center text-[11px] font-bold leading-tight text-white md:-right-4 md:bottom-8 md:h-24 md:w-24 md:text-xs"
-            >
-              Data<br />+ ideas
-            </div>
-          </div>
+          </figure>
         </div>
 
-        <div className="mt-20 hidden flex-wrap justify-between gap-4 border-t border-ink/20 pt-5 text-xs font-bold uppercase tracking-[.12em] md:flex">
-          <span>Python · SQL · PySpark</span>
-          <span>AWS · PostgreSQL · Java</span>
-        </div>
+        <dl className="mt-16 grid grid-cols-1 overflow-hidden rounded-2xl border border-line bg-surface sm:grid-cols-3 md:mt-20">
+          {facts.map((fact, i) => (
+            <div key={fact.label} className={`p-6 md:p-7 ${i > 0 ? "border-t border-line sm:border-l sm:border-t-0" : ""}`}>
+              <dt className="mono text-xs text-fg-muted">{fact.label}</dt>
+              <dd className="mt-3">
+                <span className="block font-semibold leading-snug">{fact.value}</span>
+                <span className="mt-1 block text-sm text-fg-muted">{fact.sub}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

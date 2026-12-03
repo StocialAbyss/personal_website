@@ -16,12 +16,10 @@ const config: Config = {
         line: "var(--line)",
         accent: "var(--accent)",
         "accent-fg": "var(--accent-fg)",
-        // Brand constants for Work sections (same values as :root in globals.css)
-        ink: "#141414",
-        paper: "#f7f5ef",
-        blue: "#3157ff",
-        lime: "#d9ff62",
-        pink: "#ffb6d6",
+        surface: "var(--surface)",
+        // Work constants (same values as the work tokens in globals.css)
+        ink: "#0d1117",
+        blue: "#1f4fe0",
       },
     },
   },
