@@ -1,3 +1,11 @@
 node_modules/
 .next/
 .env
+.env*.local
+
+# Claude Code: personal permissions stay local; skills and agents are committed
+.claude/settings.local.json
+
+# Impeccable machine-only config
+.impeccable/config.local.json
+*.tsbuildinfo

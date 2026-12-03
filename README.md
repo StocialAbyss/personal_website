@@ -1,35 +1,32 @@
 # Personal Portfolio — Daryl Lai
 
-Personal portfolio website built with Next.js 15, showcasing data & ML projects, photography, and background.
+Personal portfolio website built with Next.js, showcasing data, ML and FinTech projects, experience and photography.
+
+A redesign into two modes, **Work** and **Lens**, is in progress. See [Plan.md](Plan.md) for the plan and [PRODUCT.md](PRODUCT.md) for the product context used by the `impeccable` design skill.
 
 ## Tech Stack
 
-- **Framework** — Next.js 15 (App Router)
-- **Language** — TypeScript
-- **Styling** — Tailwind CSS with a custom warm palette
-- **Fonts** — Playfair Display (headings), DM Sans (body)
-- **Animations** — `IntersectionObserver` hook + `requestAnimationFrame` for scroll-driven effects
+- **Framework:** Next.js (App Router), deployed on Vercel
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS plus CSS variables in `app/globals.css`
 
 ## Project Structure
 
 ```
 app/
-  layout.tsx          # Root layout with font loading + global styles
+  layout.tsx          # Root layout and metadata
   page.tsx            # Single-page composition
-components/
-  Navbar.tsx          # Sticky nav with scroll-aware background
-  Hero.tsx            # Landing section
-  About.tsx           # Bio + interest pills
-  Projects.tsx        # Featured project + project grid
-  Photography.tsx     # Auto-scrolling, draggable film strip
-  Contact.tsx         # Contact links
-  ParallaxBackground.tsx  # Scroll-driven concentric circle animation
-  Footer.tsx
+  globals.css         # Colour variables and shared utility classes
+components/           # Navbar, Hero, Projects, About, Photography, Contact, Footer
+content/
+  projects.ts         # All project data (edit this to add or change projects)
 hooks/
-  useInView.ts        # Bidirectional IntersectionObserver hook
+  useInView.ts        # IntersectionObserver hook for reveal animations
 public/
   portrait.jpg
-  photography/        # Photo assets for film strip
+  photography/        # Photos used by the Photography section
+.claude/
+  skills/impeccable/  # impeccable design skill for Claude Code
 ```
 
 ## Getting Started
@@ -43,47 +40,21 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Adding Projects
 
-Projects are data-driven. Open `components/Projects.tsx` and add an entry to the `projects` array:
+Projects are data-driven. Add an entry to the `projects` array in `content/projects.ts`:
 
 ```ts
 {
-  context:     "academic",          // "internship" | "attachment" | "academic"
-  org:         "SIT · MODULE",
-  period:      "Jan 2025",
-  title:       "Project Title",
-  description: "Short description.",
-  tech:        ["Python", "Flask"],
-  highlight: {                      // optional
-    type: "metrics",
-    items: [
-      { label: "Accuracy", value: "92%" },
-    ],
-  },
+  slug: "my-project",              // used for /work/<slug>
+  title: "My Project",
+  tier: "featured",                // "featured" | "more"
+  context: "Personal project",
+  summary: "One or two sentences on what it does.",
+  highlights: ["Highlight one", "Highlight two"],
+  stack: ["Python", "SQL"],
+  links: { repo: "https://github.com/..." },
+  images: [{ src: "/work/my-project/cover.png", alt: "..." }],
 }
 ```
-
-To promote a project to the featured slot, update the `featuredProject` object at the top of the same file.
-
-## Adding Photos
-
-Drop images into `public/photography/` and add entries to the `photos` array in `components/Photography.tsx`:
-
-```ts
-{ src: "/photography/filename.jpg", label: "Caption", category: "Street" }
-```
-
-## Design Tokens
-
-Custom colors are defined in `tailwind.config.ts`:
-
-| Token    | Hex       | Usage                        |
-|----------|-----------|------------------------------|
-| `ink`    | `#2C1A0E` | Primary text                 |
-| `paper`  | `#F3E4C9` | Page background              |
-| `muted`  | `#E8D4AE` | Subtle surface               |
-| `border` | `#C8AB96` | Dividers, card borders       |
-| `subtle` | `#6B4F3A` | Secondary text (WCAG AA)     |
-| `clay`   | `#A98B76` | Accents, hover states        |
 
 ## Scripts
 
