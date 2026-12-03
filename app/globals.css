@@ -203,3 +203,25 @@ a:hover .arrow { transform: translate(3px, -3px); }
   .avatar-float, .avatar-shadow { animation: none !important; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Timeline: on desktop with a mouse, each period shows its details and
+   projects only while hovered or focused. Touch screens and phones always
+   show everything, since there is no hover there. */
+.period-more { display: grid; grid-template-rows: 1fr; }
+.period-more > div { min-height: 0; overflow: hidden; }
+.period-hint { display: none; }
+@media (hover: hover) and (min-width: 768px) {
+  .period-more {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows .4s cubic-bezier(.16, 1, .3, 1), opacity .3s ease;
+  }
+  .period:hover .period-more,
+  .period:focus-within .period-more { grid-template-rows: 1fr; opacity: 1; }
+  .period-hint { display: inline-flex; }
+  .period-chevron { transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+  .period:hover .period-chevron,
+  .period:focus-within .period-chevron { transform: rotate(180deg); }
+  .period:hover .period-hint,
+  .period:focus-within .period-hint { color: var(--fg); }
+}

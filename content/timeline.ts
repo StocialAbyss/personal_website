@@ -140,8 +140,3 @@ export function formatRange(start: string, end?: string) {
   return a.y === b.y ? `${MONTHS[a.m - 1]} – ${b.label}` : `${a.label} – ${b.label}`;
 }
 
-/** Months since Jan 2000, for placing bars on the overview. */
-export function monthIndex(ym: string) {
-  const { y, m } = month(ym);
-  return (y - 2000) * 12 + (m - 1);
-}
