@@ -1,4 +1,3 @@
-import Arrow from "@/components/Arrow";
 import type { Project } from "@/content/projects";
 import { KIND_LABEL, formatRange, timeline, type PeriodKind, type TimelineEntry } from "@/content/timeline";
 
@@ -24,8 +23,8 @@ function ProjectCard({ project }: { project: Project }) {
       </ul>
       <div className="mt-auto pt-4 text-sm font-medium">
         {project.links.repo ? (
-          <a href={project.links.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-accent transition-colors">
-            GitHub <Arrow dir="up-right" />
+          <a href={project.links.repo} target="_blank" rel="noreferrer" className="underline-offset-4 hover:text-accent hover:underline transition-colors">
+            GitHub
             <span className="sr-only"> repository for {project.title}</span>
           </a>
         ) : (
@@ -45,7 +44,7 @@ function PeriodItem({ period }: { period: TimelineEntry }) {
   const projects = period.projectList;
   const right = isEducation(period);
   const hasMore = Boolean(period.detail) || projects.length > 0;
-  const hint = projects.length > 0 ? `${projects.length} project${projects.length > 1 ? "s" : ""}` : "More";
+  const hint = projects.length > 0 ? `${projects.length} project${projects.length > 1 ? "s" : ""}` : null;
 
   return (
     <li
@@ -75,13 +74,17 @@ function PeriodItem({ period }: { period: TimelineEntry }) {
 
       {hasMore && (
         <>
-          {/* Shown only where hover exists; focusing it opens the details for keyboard users. */}
-          <button type="button" className="period-hint mono mt-3 items-center gap-1.5 rounded text-xs text-fg-muted">
-            {hint}
-            <svg aria-hidden width="10" height="10" viewBox="0 0 10 10" className="period-chevron" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M2 3.5 5 6.5 8 3.5" />
-            </svg>
-          </button>
+          {/* The hint shows only where hover exists. Focusing it (or the hidden
+              button on entries without projects) opens the popup for keyboard users. */}
+          {hint ? (
+            <button type="button" className="period-hint mono mt-3 rounded text-xs text-fg-muted">
+              {hint}
+            </button>
+          ) : (
+            <button type="button" className="sr-only">
+              Details for {period.title}
+            </button>
+          )}
           <div className={`period-pop ${right ? "period-pop-right" : "period-pop-left"}`}>
             <div className="period-pop-card">
               {period.detail && <p className="max-w-[60ch] leading-relaxed">{period.detail}</p>}
@@ -111,6 +114,9 @@ export default function Timeline() {
         <h2 id="timeline-title" className="sr-only">Timeline</h2>
 
         {/* Column headings, desktop only: the line runs down the middle. */}
+        <p data-scroll="" className="hover-note mb-8 text-center text-fg-muted">
+          Hover over each section to find out more.
+        </p>
         <div aria-hidden data-scroll="" className="mono hidden grid-cols-2 text-sm uppercase tracking-[.08em] text-fg-muted md:grid">
           <p className="pr-12 text-right">Work</p>
           <p className="pl-12">Education</p>
