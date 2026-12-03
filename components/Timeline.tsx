@@ -126,31 +126,44 @@ function ProjectCard({ project }: { project: Project }) {
 
 // ---- One period ------------------------------------------------------------
 
+// Education sits right of the centre line; work, service and side projects left.
+const isEducation = (period: TimelineEntry) => period.kind === "study";
+
 function PeriodItem({ period }: { period: TimelineEntry }) {
   const projects = period.projectList;
+  const right = isEducation(period);
   return (
-    <li id={`period-${period.id}`} className="relative scroll-mt-24 pb-14 pl-8 md:grid md:grid-cols-[200px_1fr] md:gap-10 md:pl-0">
-      {/* Rail and node */}
-      <span aria-hidden className="absolute bottom-0 left-[5px] top-2 w-px bg-line md:left-[205px]" />
-      <span aria-hidden className={`absolute left-0 top-1.5 h-[11px] w-[11px] rounded-full ring-4 ring-canvas ${KIND_COLOR[period.kind]} md:left-[200px]`} />
+    <li
+      id={`period-${period.id}`}
+      className={`relative min-w-0 scroll-mt-24 pb-14 pl-8 md:pb-16 ${
+        right ? "md:col-start-2 md:pl-12" : "md:col-start-1 md:pl-0 md:pr-12 md:text-right"
+      }`}
+    >
+      {/* Node on the line, with a short tick reaching toward the entry */}
+      <span
+        aria-hidden
+        className={`absolute left-0 top-1.5 h-[11px] w-[11px] rounded-full ring-4 ring-canvas ${KIND_COLOR[period.kind]} ${
+          right ? "md:-left-[5.5px]" : "md:left-auto md:-right-[5.5px]"
+        }`}
+      />
+      <span aria-hidden className={`absolute top-[11px] hidden h-px w-7 bg-line md:block ${right ? "left-3" : "right-3"}`} />
 
-      <div className="md:pr-6 md:text-right">
-        <p className="mono text-sm">{formatRange(period.start, period.end)}</p>
-        <p className="mt-1 text-sm text-fg-muted">{KIND_LABEL[period.kind]}</p>
-      </div>
-
-      <div className="mt-3 min-w-0 md:mt-0 md:pl-6">
-        <h3 className="text-xl font-semibold tracking-[-.015em] md:text-2xl">{period.title}</h3>
-        <p className="mt-1 text-fg-muted">{period.org}</p>
-        {period.detail && <p className="mt-4 max-w-[65ch] leading-relaxed">{period.detail}</p>}
-        {projects.length > 0 && (
-          <ul className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2" aria-label={`Projects during ${period.title}`}>
-            {projects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </ul>
-        )}
-      </div>
+      <p className="mono text-sm">
+        {formatRange(period.start, period.end)}
+        <span className="text-fg-muted"> · {KIND_LABEL[period.kind]}</span>
+      </p>
+      <h3 className="mt-2 text-xl font-semibold tracking-[-.015em] md:text-2xl">{period.title}</h3>
+      <p className="mt-1 text-fg-muted">{period.org}</p>
+      {period.detail && (
+        <p className={`mt-4 max-w-[60ch] leading-relaxed ${right ? "" : "md:ml-auto"}`}>{period.detail}</p>
+      )}
+      {projects.length > 0 && (
+        <ul className={`mt-6 grid grid-cols-1 gap-4 text-left ${projects.length > 1 ? "xl:grid-cols-2" : ""}`} aria-label={`Projects during ${period.title}`}>
+          {projects.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
+        </ul>
+      )}
     </li>
   );
 }
@@ -159,27 +172,26 @@ export default function Timeline() {
   return (
     <section id="timeline" className="section border-t border-line" aria-labelledby="timeline-title">
       <div className="shell">
-        <div className="grid gap-4 md:grid-cols-[1fr_1fr] md:items-end md:gap-16">
-          <h2 id="timeline-title" className="section-title">Timeline</h2>
-          <p className="max-w-[52ch] leading-relaxed text-fg-muted md:text-lg">
-            Study and work, newest first, with the projects I built during each period. Projects with a case study open
-            into the full write-up.
-          </p>
+        <h2 id="timeline-title" className="sr-only">Timeline</h2>
+
+        <Overview />
+
+        {/* Column headings, desktop only: the line runs down the middle. */}
+        <div aria-hidden className="mono mt-14 hidden grid-cols-2 text-sm uppercase tracking-[.08em] text-fg-muted md:mt-20 md:grid">
+          <p className="pr-12 text-right">Work</p>
+          <p className="pl-12">Education</p>
         </div>
 
-        <div className="mt-12 md:mt-16">
-          <Overview />
-        </div>
-
-        <ol className="mt-14 md:mt-20">
+        <ol className="relative mt-10 grid grid-cols-1 md:mt-8 md:grid-cols-2">
+          <span aria-hidden className="absolute bottom-0 left-[5px] top-2 w-px bg-line md:left-1/2" />
           {timeline.map((period) => (
             <PeriodItem key={period.id} period={period} />
           ))}
         </ol>
 
-        <div className="grid gap-4 border-t border-line pt-8 md:grid-cols-[200px_1fr] md:gap-10">
-          <h3 className="mono text-sm text-fg-muted md:pr-6 md:text-right">Credentials</h3>
-          <ul className="flex flex-col gap-2 md:pl-6">
+        <div className="grid gap-4 border-t border-line pt-8 md:grid-cols-2 md:gap-0">
+          <h3 className="mono text-sm text-fg-muted md:pr-12 md:text-right">Credentials</h3>
+          <ul className="flex flex-col gap-2 md:pl-12">
             {credentials.map((item) => (
               <li key={item}>{item}</li>
             ))}
