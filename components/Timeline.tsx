@@ -1,5 +1,4 @@
 import Arrow from "@/components/Arrow";
-import { credentials } from "@/content/profile";
 import type { Project } from "@/content/projects";
 import { KIND_LABEL, formatRange, timeline, type PeriodKind, type TimelineEntry } from "@/content/timeline";
 
@@ -51,6 +50,7 @@ function PeriodItem({ period }: { period: TimelineEntry }) {
   return (
     <li
       id={`period-${period.id}`}
+      data-scroll=""
       className={`period relative min-w-0 scroll-mt-24 pb-12 pl-8 md:pb-14 ${
         right ? "md:col-start-2 md:pl-12" : "md:col-start-1 md:pl-0 md:pr-12 md:text-right"
       }`}
@@ -111,7 +111,7 @@ export default function Timeline() {
         <h2 id="timeline-title" className="sr-only">Timeline</h2>
 
         {/* Column headings, desktop only: the line runs down the middle. */}
-        <div aria-hidden className="mono hidden grid-cols-2 text-sm uppercase tracking-[.08em] text-fg-muted md:grid">
+        <div aria-hidden data-scroll="" className="mono hidden grid-cols-2 text-sm uppercase tracking-[.08em] text-fg-muted md:grid">
           <p className="pr-12 text-right">Work</p>
           <p className="pl-12">Education</p>
         </div>
@@ -123,14 +123,6 @@ export default function Timeline() {
           ))}
         </ol>
 
-        <div className="grid gap-4 border-t border-line pt-8 md:grid-cols-2 md:gap-0">
-          <h3 className="mono text-sm text-fg-muted md:pr-12 md:text-right">Credentials</h3>
-          <ul className="flex flex-col gap-2 md:pl-12">
-            {credentials.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );

@@ -7,7 +7,7 @@ const button =
 export default function Hero() {
   return (
     <section id="home" className="relative flex min-h-[100svh] items-center pt-24 pb-36">
-      <div className="shell grid grid-cols-1 items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
+      <div data-scroll="" className="shell grid grid-cols-1 items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
         {/* Floating photo: first on phones, to the right on wider screens. */}
         <div className="reveal flex justify-center md:order-2" style={{ animationDelay: "120ms" }}>
           <div className="avatar-float relative">

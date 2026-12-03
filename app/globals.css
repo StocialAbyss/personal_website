@@ -248,3 +248,13 @@ a:hover .arrow { transform: translate(3px, -3px); }
   .period:hover .period-hint,
   .period:focus-within .period-hint { color: var(--fg); }
 }
+
+/* Scroll in/out (components/ScrollReveal.tsx sets data-scroll). */
+.scroll-anim [data-scroll] {
+  transition: opacity .6s ease, transform .8s cubic-bezier(.16, 1, .3, 1);
+}
+.scroll-anim [data-scroll="below"] { opacity: 0; transform: translateY(40px); }
+.scroll-anim [data-scroll="above"] { opacity: 0; transform: translateY(-40px); }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-anim [data-scroll] { transition: opacity .5s ease !important; transform: none !important; }
+}
