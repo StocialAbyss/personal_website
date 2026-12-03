@@ -1,33 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
 import Arrow from "@/components/Arrow";
-import { collectionMeta, collections, lensHero } from "@/content/collections";
+import CameraSketch from "@/components/lens/CameraSketch";
+import { collectionMeta, collections } from "@/content/collections";
 
 export default function LensHome() {
   return (
     <main>
-      <section className="relative h-[100svh] min-h-[540px] overflow-hidden bg-black">
-        <Image
-          src={lensHero.src}
-          alt={lensHero.alt}
-          fill
-          priority
-          placeholder="blur"
-          blurDataURL={lensHero.blurDataURL}
-          sizes="100vw"
-          className="object-cover object-[50%_45%]"
-        />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/0 to-black/70" />
-        <div className="absolute inset-x-0 bottom-0">
-          <div className="shell pb-14 md:pb-20 text-[#ecebe6]">
-            <h1 className="lens-display">What I see.</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#ecebe6]/80">
-              Photography keeps me observant: noticing patterns, light, and the small details that make a story feel human.
-            </p>
-            <a href="#collections" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#ecebe6] underline decoration-[#ecebe6]/40 underline-offset-[6px] hover:decoration-[#ecebe6] transition-colors">
-              {collections.length} collections <Arrow dir="down" />
-            </a>
-          </div>
+      <section className="relative flex min-h-[100svh] items-center overflow-hidden">
+        <CameraSketch className="pointer-events-none absolute left-1/2 top-[14%] w-[118vw] max-w-none -translate-x-1/2 text-fg opacity-[.22] md:left-auto md:right-[-3%] md:top-1/2 md:w-[min(820px,60vw)] md:-translate-x-0 md:-translate-y-1/2 md:opacity-[.42]" />
+        <div className="shell relative pt-40 pb-24 md:py-32">
+          <h1 className="lens-display reveal">Hi, I&apos;m Daryl.</h1>
+          <p className="lens-serif reveal mt-5 max-w-[22ch] text-[clamp(26px,3.4vw,42px)] leading-[1.15] text-fg-muted" style={{ animationDelay: "120ms" }}>
+            Part-time learner, part-time <em>photographer</em>.
+          </p>
+          <a
+            href="#collections"
+            className="reveal mt-10 inline-flex items-center gap-2 text-sm font-semibold underline decoration-[var(--line)] underline-offset-[6px] transition-colors hover:decoration-current"
+            style={{ animationDelay: "240ms" }}
+          >
+            {collections.length} collections <Arrow dir="down" />
+          </a>
         </div>
       </section>
 
