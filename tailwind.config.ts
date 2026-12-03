@@ -8,19 +8,14 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      fontFamily: {
-        playfair: ["var(--font-playfair)", "Georgia", "serif"],
-        dm: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
-      },
+      // Mode-aware colours (values live in app/globals.css per data-mode)
       colors: {
-        ink: "#2C1A0E",
-        paper: "#F3E4C9",
-        muted: "#E8D4AE",
-        border: "#C8AB96",
-        subtle: "#6B4F3A",
-        clay: "#A98B76",
-        tan: "#BFA28C",
-        sage: "#BABF94",
+        canvas: "var(--canvas)",
+        fg: "var(--fg)",
+        "fg-muted": "var(--fg-muted)",
+        line: "var(--line)",
+        accent: "var(--accent)",
+        "accent-fg": "var(--accent-fg)",
       },
       keyframes: {
         fadeUp: {

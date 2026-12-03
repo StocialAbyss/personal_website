@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import ModeSync from "@/components/ModeSync";
+import { modeBootScript } from "@/lib/mode";
 import "./globals.css";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f7f5ef",
 };
 
 export const metadata: Metadata = {
@@ -22,8 +25,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body>{children}</body>
+    // data-mode is set before paint by modeBootScript and kept in sync by ModeSync.
+    <html lang="en" data-mode="work" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: modeBootScript }} />
+      </head>
+      <body>
+        <ModeSync />
+        <Navbar />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
