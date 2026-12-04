@@ -52,7 +52,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <ScrollCue href="#timeline" />
+      <ScrollCue href="#about" />
     </section>
   );
 }

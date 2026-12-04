@@ -1,15 +1,13 @@
-// The Work timeline: education and experience, newest first, with the
-// projects built during each period. Edit dates, roles and project placement
-// here; components/Timeline.tsx reads from this file.
-import { getProject, type Project } from "./projects";
+// The Work timeline: education and experience, newest first. Edit dates,
+// roles and descriptions here; components/Timeline.tsx reads from this file.
+// Projects live in content/projects.ts and show in "Things I've built".
 
-export type PeriodKind = "study" | "work" | "service" | "side";
+export type PeriodKind = "study" | "work" | "service";
 
 export const KIND_LABEL: Record<PeriodKind, string> = {
   study: "Study",
   work: "Work",
   service: "Service",
-  side: "Side project",
 };
 
 export type Period = {
@@ -22,20 +20,9 @@ export type Period = {
   title: string;
   org: string;
   detail?: string;
-  /** Project slugs from content/projects.ts, built during this period. */
-  projects?: string[];
 };
 
-const periods: Period[] = [
-  {
-    id: "kiasu-kash",
-    kind: "side",
-    start: "2026-11",
-    end: "2026-11",
-    title: "KiasuKash",
-    org: "Side project · Telegram bot",
-    projects: ["kiasu-kash"],
-  },
+export const timeline: Period[] = [
   {
     id: "sit-year-2",
     kind: "study",
@@ -43,7 +30,6 @@ const periods: Period[] = [
     title: "BSc Applied Computing (FinTech), Year 2",
     org: "Singapore Institute of Technology",
     detail: "Big data, cloud computing and database systems modules, each with a team project.",
-    projects: ["quant-kings", "fraud-review-platform", "rooflens-sg"],
   },
   {
     id: "aia-advisor",
@@ -71,7 +57,6 @@ const periods: Period[] = [
     title: "BSc Applied Computing (FinTech), Year 1",
     org: "Singapore Institute of Technology",
     detail: "Programming, web systems, object-oriented design and data visualisation.",
-    projects: ["inclusivespace", "breathless", "airline-review-sentiment", "hdb-resale-analysis", "mrt-route-finder"],
   },
   {
     id: "saf",
@@ -91,7 +76,6 @@ const periods: Period[] = [
     title: "School Attachment",
     org: "I-Magination Solutions",
     detail: "Developed C#/.NET MVC features across the software lifecycle, integrated SQL databases, and supported testing, debugging and documentation.",
-    projects: ["company-database-tracker"],
   },
   {
     id: "acra",
@@ -113,17 +97,6 @@ const periods: Period[] = [
     detail: "Included the ACRA internship and the I-Magination attachment.",
   },
 ];
-
-export type TimelineEntry = Period & { projectList: Project[] };
-
-export const timeline: TimelineEntry[] = periods.map((p) => ({
-  ...p,
-  projectList: (p.projects ?? []).map((slug) => {
-    const project = getProject(slug);
-    if (!project) throw new Error(`Timeline period ${p.id} lists unknown project "${slug}".`);
-    return project;
-  }),
-}));
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
