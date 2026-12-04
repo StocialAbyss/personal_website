@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Intro from "@/components/Intro";
 import ModeSync from "@/components/ModeSync";
 import { modeBootScript } from "@/lib/mode";
 import "./globals.css";
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="preload" href="/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
       <body>
+        <Intro />
         <a href="#content" className="skip-link">
           Skip to content
         </a>
