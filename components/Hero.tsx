@@ -1,6 +1,8 @@
 import Image from "next/image";
 import ScrollCue from "@/components/ScrollCue";
 
+const SKILLS = ["Python", "SQL", "PySpark", "AWS", "PostgreSQL", "FastAPI", "XGBoost", "React", "C# / .NET", "R"];
+
 const button =
   "inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-3 font-medium hover:border-fg transition-colors";
 
@@ -42,6 +44,11 @@ export default function Hero() {
               GitHub
             </a>
           </div>
+          {/* Tools from the projects and roles below, for skimmers and keyword search. */}
+          <p className="mono mx-auto mt-6 max-w-[46ch] text-xs leading-relaxed tracking-[.04em] text-fg-muted md:mx-0">
+            <span className="sr-only">Skills: </span>
+            {SKILLS.join(" · ")}
+          </p>
         </div>
       </div>
 

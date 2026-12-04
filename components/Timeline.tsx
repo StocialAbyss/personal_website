@@ -20,24 +20,29 @@ const KIND_HEX: Record<PeriodKind, string> = {
 
 // ---- Projects inside a popup: a divided list, not cards in a card ----------
 
+/** The project's GitHub pill, or "Private" when the code isn't public. */
+export function RepoLink({ project }: { project: Project }) {
+  return project.links.repo ? (
+    <a
+      href={project.links.repo}
+      target="_blank"
+      rel="noreferrer"
+      className="mono shrink-0 rounded-full border border-line px-2.5 py-0.5 text-xs transition-colors hover:border-fg hover:bg-fg hover:text-canvas"
+    >
+      GitHub
+      <span className="sr-only"> repository for {project.title}</span>
+    </a>
+  ) : (
+    <span className="mono shrink-0 text-xs text-fg-muted">Private</span>
+  );
+}
+
 function ProjectRow({ project }: { project: Project }) {
   return (
     <li className="pop-row py-4 first:pt-0 last:pb-0">
       <div className="flex items-baseline justify-between gap-4">
         <h4 className="font-semibold tracking-[-.01em]">{project.title}</h4>
-        {project.links.repo ? (
-          <a
-            href={project.links.repo}
-            target="_blank"
-            rel="noreferrer"
-            className="mono shrink-0 rounded-full border border-line px-2.5 py-0.5 text-xs transition-colors hover:border-fg hover:bg-fg hover:text-canvas"
-          >
-            GitHub
-            <span className="sr-only"> repository for {project.title}</span>
-          </a>
-        ) : (
-          <span className="mono shrink-0 text-xs text-fg-muted">Private</span>
-        )}
+        <RepoLink project={project} />
       </div>
       <p className="mt-0.5 text-sm text-fg-muted">{project.context}</p>
       <p className="mt-2 text-[15px] leading-relaxed">{project.outcome}</p>

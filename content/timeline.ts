@@ -32,8 +32,8 @@ const periods: Period[] = [
     kind: "side",
     start: "2026-11",
     end: "2026-11",
-    title: "Side project",
-    org: "Personal, outside school and work",
+    title: "KiasuKash",
+    org: "Side project · Telegram bot",
     projects: ["kiasu-kash"],
   },
   {
@@ -51,6 +51,7 @@ const periods: Period[] = [
     start: "2026-09",
     title: "Student Advisor",
     org: "AIA",
+    detail: "Part-time alongside my degree, advising clients on insurance and financial planning.",
   },
   {
     id: "aia-intern",
